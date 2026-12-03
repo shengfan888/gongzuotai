@@ -1,0 +1,115 @@
+{
+  "business_lines": [
+    "private_travel",
+    "corporate_event",
+    "vip_reception"
+  ],
+  "states": {
+    "project.stage": [
+      "needs_confirmation",
+      "planning",
+      "pricing",
+      "contracting",
+      "preparing",
+      "delivering",
+      "reviewing",
+      "closed",
+      "on_hold",
+      "cancelled"
+    ],
+    "plan.status": [
+      "draft",
+      "in_review",
+      "released",
+      "superseded"
+    ],
+    "quote.status": [
+      "draft",
+      "sent",
+      "accepted",
+      "rejected",
+      "expired",
+      "superseded"
+    ],
+    "contract.status": [
+      "draft",
+      "review",
+      "signing",
+      "effective",
+      "voided"
+    ],
+    "release.status": [
+      "draft",
+      "released",
+      "superseded",
+      "revoked"
+    ],
+    "release.decision": [
+      null,
+      "agree",
+      "request_changes",
+      "reject"
+    ],
+    "payment.status": [
+      "pending",
+      "processing",
+      "succeeded",
+      "failed"
+    ],
+    "reservation.status": [
+      "requested",
+      "pending",
+      "confirmed",
+      "failed",
+      "cancelled"
+    ],
+    "report.job_state": [
+      "queued",
+      "running",
+      "needs_input",
+      "draft_ready",
+      "failed",
+      "cancelled"
+    ],
+    "report.status": [
+      "draft",
+      "in_review",
+      "approved",
+      "archived"
+    ],
+    "expert.status": [
+      "brief_pending",
+      "scoped",
+      "accepted",
+      "in_progress",
+      "client_review",
+      "revision",
+      "accepted_delivery",
+      "closed"
+    ]
+  },
+  "aliases": {
+    "user_account": "users",
+    "person_profile": "person_profiles",
+    "plan_revision": "plan_revisions",
+    "report_revision": "reports",
+    "report_purchase": "report_purchases",
+    "expert_service_order": "expert_orders",
+    "party_view_release": "view_releases",
+    "complaint_ticket": "complaints",
+    "survey_response": "feedback_responses(type=internal_survey)",
+    "service_review": "feedback_responses(type=service_review)"
+  },
+  "invariants": [
+    "实际人、账户和参与记录独立",
+    "目标、报名、出席与计费人数独立",
+    "money *_minor整数；quantity正固定精度",
+    "客户销售、供应商采购和内部成本独立",
+    "发布不可变；收到不等于认可；认可不自动切执行版",
+    "合同、付款和预订结果独立",
+    "内部调查与服务评价有类型与授权，投诉独立工单",
+    "对组织者匿名的身份映射不进入普通DTO与报告",
+    "项目权限与组织成员独立",
+    "原件与公开展示图独立授权"
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "validated_at": "2026-11-28T17:33:46.853227+00:00",
+  "status": "documentation_checks_passed",
+  "application_tests_run": false,
+  "live_business_api_calls": 0,
+  "deployed": false,
+  "checks": [
+    {
+      "name": "openapi_standard_and_reproducibility",
+      "status": "passed",
+      "paths": 9,
+      "http_operations": 10
+    },
+    {
+      "name": "operation_permission_source_and_acceptance_coverage",
+      "status": "passed",
+      "operations": 24,
+      "acceptance_cases": 40
+    },
+    {
+      "name": "positive_negative_and_semantic_fixtures",
+      "status": "passed",
+      "total": 149,
+      "positive": 79,
+      "negative": 70
+    },
+    {
+      "name": "references_paths_and_security",
+      "status": "passed"
+    },
+    {
+      "name": "numeric_limits_and_authority",
+      "status": "passed",
+      "limits": 24
+    },
+    {
+      "name": "local_links_fences_and_official_catalog",
+      "status": "passed",
+      "local_links": 64,
+      "official_document_links": 53
+    },
+    {
+      "name": "current_implementation_baseline",
+      "status": "passed",
+      "facts": {
+        "single_global_application": true,
+        "workbench_user_fk": true,
+        "callback_unprocessed": true,
+        "archive_cipher_only": true,
+        "permission_is_separate": true
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wecom.calendar.calendars.create.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.calendars.create.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.calendars.create.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.list.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.list.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.list.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.create.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.create.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.create.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.update.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.update.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.update.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.status.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.status.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.status.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.members.list.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.members.list.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.members.list.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.search.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.search.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.search.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.messages.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.media.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.media.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.media.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.sync.request.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.sync.request.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.sync.request.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.list.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.list.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.list.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.send.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.send.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.messages.send.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.events.reply.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.events.reply.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.events.reply.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.sync.request.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.sync.request.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.sync.request.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.templates.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.templates.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.templates.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.list.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.list.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.list.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.get.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.get.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.records.get.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.sync.request.request.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.sync.request.output.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.sync.request.request.authority_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "approval.over_31_days",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "approval.reversed_time",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "approval.page_101",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "kf.utf8_over_2048",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.unregistered_recurring",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.invalid_timezone",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.empty_patch",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.partial_time_pair",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "archive.tenant_injection",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "query.unsupported_operation",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "archive.uint64_number",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "archive.uint64_overflow",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "response.future_optional_field",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "event.unknown_type_compatible",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "event.credentials_forbidden",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedule.changed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedule.changed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedule.response.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.calendar.schedule.response.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.batch.stored.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.batch.stored.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.content.available.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.content.available.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.coverage.changed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.archive.coverage.changed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.message.received.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.message.received.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversation.changed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.conversation.changed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.message.failed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.customer_service.message.failed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.record.changed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wecom.approval.record.changed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "core.operation.changed.valid",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "core.operation.changed.missing_field",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "idempotency.minimum",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "idempotency.maximum",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "idempotency.short",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "idempotency.long",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "idempotency.newline",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "idempotency.non_ascii",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "transition.queued.running",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "transition.running.unknown",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "transition.unknown.succeeded",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "transition.unknown.failed",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "transition.succeeded.running",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "transition.unknown.queued",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "transition.cancelled.running",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.reminder_string",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.reminder_duplicate",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.attendees_1001",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "command.missing_intent",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "request.unsupported_minor",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.integer_reminders",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "approval.exact_31_days",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "approval.page_100",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "kf.exact_utf8_2048",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "kf.emoji_utf8_2048",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "command.in_query_endpoint",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.accepted_not_delivered",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "receipt.unsupported_positive_delivery",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.succeeded_without_result",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.succeeded_without_scope",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.unknown_has_no_confirmation",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "receipt.unknown_claims_confirmed",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.queued_no_provider_submission",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "receipt.queued_claims_provider_acceptance",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.failed_requires_error",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "receipt.failed_explicit_rejection",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "query.complete_envelope",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "query.missing_freshness",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "command.accepted_envelope",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "capability.ready_with_evidence",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "capability.ready_without_evidence",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.admin_outside_subscribers",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "calendar.partial_reported",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "calendar.partial_hidden_as_complete",
+      "expected_valid": false,
+      "passed": true
+    }
+  ],
+  "artifact_sha256": {
+    "docs/wecom-capabilities/ACCEPTANCE.md": "16365b514afdc15fc73601b205c71943b7c4e19f37baf54186cb07b8978325d5",
+    "docs/wecom-capabilities/AGENT-EXTENSIONS.md": "ac84d416d108f61fe0c98202d0975ba738cf3f919a1c36aa23da04fc818ea978",
+    "docs/wecom-capabilities/ARCHITECTURE.md": "a78d18ea32c75bd726d30dd983d8460681ec11d60e2bcfdbfa215a5bf55243db",
+    "docs/wecom-capabilities/CHAT-EXECUTION.md": "fca25d0ea8e6dd60d99412652e7971b832cda477d6e9751967905600736530f6",
+    "docs/wecom-capabilities/CONTRACTS.md": "a54fe7cd2707d728ba14e48fa5505055e01c877071c413b870858885dddfba74",
+    "docs/wecom-capabilities/DATA-SECURITY.md": "0fc5a09c2b8446bc815bf749e50a4f6dd3ee2b1dca5ed0f55db9238c5388847d",
+    "docs/wecom-capabilities/DELIVERY.md": "1ab613cdfbf7fbcd5438ec2fec38b86eaf1c9c986b4849712e3620874a22517d",
+    "docs/wecom-capabilities/EXECUTION-REVIEW.md": "908c34aa403c3cad2a7a35cab06eb8fed2cda62ca0c99ba86ea3a4efca131539",
+    "docs/wecom-capabilities/execution-validation.json": "2ae62b6d139dd767bfe1a367d9655c24ca24fe438770550249e063743444ca81",
+    "docs/wecom-capabilities/MODULES.md": "550fd22b6d3891b2d30a983555f2fd687cf39bd28701a3db127bad5f4c80f0ac",
+    "docs/wecom-capabilities/OPERATION-MAP.md": "9f246ec8b3fbbcf9bf3d00f5fb507f44804d83a3465da83a5aaa3554c5601f32",
+    "docs/wecom-capabilities/README.md": "fae54e9cab45793245cd40f508803841536bebdf3b5a20cf53f759b82d2daf6d",
+    "docs/wecom-capabilities/sources.json": "dccceec598ee404439f1436aa8f9760df04c2d6fac516062d0602f7c95f35195",
+    "docs/wecom-capabilities/STAGE2-EXECUTION.md": "0b62aff599da16e0b4a1c9bf7de17372e7384f702ab5c5352224bc6f9aa287c5",
+    "docs/wecom-capabilities/STAGE2-REVIEW.md": "4f1f8c1acde03bf2fe5fb8f60121c4025b0e09457a362af4755814fd11be8b26",
+    "docs/wecom-capabilities/stage2-validation.json": "5d2f6dbecb48ef782b08519cfb639356c331dfde12a7b63b507a9cfa1d165420",
+    "docs/wecom-capabilities/contracts/examples.json": "fdbc80cb3a3ed1578a49d986667785885adaebd952ec1650f07dd3e7bcfb5e7a",
+    "docs/wecom-capabilities/contracts/openapi.json": "6d70e033b237774682aefc65c713da73302e6aad01c58fb65b36a01ca7275eb2",
+    "docs/wecom-capabilities/contracts/spec.json": "11dcade39a7e3547c27edbeb3529d187b5728bd08828b383c5ff541357917e1b",
+    "docs/wecom-capabilities/tools/build_openapi.py": "63c48173772ca848412231f64b43e38499f4a2dd184c69f19a35f7d30e0109f0",
+    "docs/wecom-capabilities/tools/requirements.txt": "e58bb9bd78e102871d5b97a96a1ab4aeefddf9e3763d9cbc7d3b7f22405f4492",
+    "docs/wecom-capabilities/tools/validate.py": "1de3aa563c8d0375a3df50594f2cc3b772a5ee7ca82e3e58f069d131f523a03c"
+  },
+  "baseline_sha256": {
+    "src/lib/wecom/config.ts": "085df700475bbdf4623eb6a42f4507fc390b75da59243b198d70290651266009",
+    "src/lib/wecom/client.ts": "2a5b74ea310971d0327da672f4d200e2437e407c51d276d2d0bbc2693b48ad70",
+    "src/lib/wecom/callback.ts": "e8864e3d69838be4f3369638eeb2d0ba5210951a830cfb636d82495179ea6d1e",
+    "src/lib/wecom/service.ts": "1c8bef8ab894630bf6272625252a57aad46bdb6e6361e6b381a795b462e14c6a",
+    "src/lib/wecom/archive.ts": "1d2053c5d678ebc05c36ece621b4febbd936a0811c9c2843faf216164c1b110b",
+    "migrations/030_wecom.sql": "260dad8bb000fcf00f3b703456cef45fc157234e116cae8ec4a197e4c54210c4",
+    "src/lib/contracts.ts": "29ed9c9782c5b851182095aee863cdf684a5b092727220e30a01fa2d54aa65ec",
+    "src/lib/dispatch.ts": "fde0ada57fb4beb6c96a64b694b03244f0c74381337a8e02ef6310aa612e6a71"
+  },
+  "limits": "Schemas, examples, links and documented invariants only; no JWT cryptographic, provider, UI, concurrency or deployment execution tests."
+}

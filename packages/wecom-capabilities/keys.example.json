@@ -1,0 +1,6 @@
+[
+  {"id":"archive_collector","role":"collector","connection_id":"archive_demo","secret_env":"CHAT_ARCHIVE_COLLECTOR_SECRET"},
+  {"id":"personal_agent","role":"agent","connection_id":"claw_demo","peer_id":"REPLACE_BOUND_PEER","secret_env":"CHAT_AGENT_SECRET"},
+  {"id":"background_worker","role":"worker","secret_env":"CHAT_WORKER_SECRET"},
+  {"id":"workbench_control","role":"workbench","secret_env":"CHAT_CONTROL_SECRET"}
+]

@@ -1,0 +1,120 @@
+/* base.css —— 与方向无关的尺度。任何方向都先引入本文件，再引入一个方向文件。
+ * 规则：组件里只引用变量，不手写数值。这里没有的尺寸，说明不该出现。 */
+
+/* 字体：Latin 可变字体随 skill 自带（OFL-1.1），中文走系统字体栈，见各方向的 --font-* */
+@font-face { font-family: "Geist";          src: url("../fonts/geist.woff2") format("woff2");          font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono";     src: url("../fonts/geist-mono.woff2") format("woff2");     font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Onest";          src: url("../fonts/onest.woff2") format("woff2");          font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Figtree";        src: url("../fonts/figtree.woff2") format("woff2");        font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Archivo";        src: url("../fonts/archivo.woff2") format("woff2");        font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Sora";           src: url("../fonts/sora.woff2") format("woff2");           font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Gabarito";       src: url("../fonts/gabarito.woff2") format("woff2");       font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  /* 中文字体栈：接在每个方向的 Latin 字体后面 */
+  --cjk-sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --cjk-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+
+  /* 间距：4px 基准。组内 4–8，组间 12–24，区块 32–64，版块 80–128 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px; --sp-32: 128px;
+
+  /* 字号：界面用前 9 级；展示字号只给落地页和大数字 */
+  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px;
+  --fs-xl: 18px;  --fs-2xl: 22px; --fs-3xl: 28px; --fs-4xl: 36px;
+  --fs-display-s: clamp(34px, 4.2vw, 52px);
+  --fs-display-m: clamp(42px, 6.4vw, 84px);
+  --fs-display-l: clamp(52px, 9.6vw, 136px);
+
+  /* 字重：界面只用 400 / 500 / 600。中文字体缺 500 时会落到 400，所以层级不能只靠 500 */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* 行高 */
+  --lh-flat: 1; --lh-tight: 1.2; --lh-snug: 1.4; --lh-normal: 1.55; --lh-loose: 1.75;
+
+  /* 动效：出现用 ease-out，离开更短，实体（开关、抽屉、拖拽）用弹簧 */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.6, 0, .85, .2);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --spring: linear(0, 0.012 1.6%, 0.046 3.5%, 0.111 5.8%, 0.233 9.2%, 0.491 16%, 0.619 19.8%, 0.721 23.4%, 0.803 27%, 0.87 30.8%, 0.924 35.1%, 0.965 40%, 0.992 46%, 1.007 54.4%, 1.005 75.3%, 1);
+  --spring-bouncy: linear(0, 0.011 1.3%, 0.042 2.7%, 0.099 4.3%, 0.19 6.3%, 0.354 9.3%, 0.617 14%, 0.755 16.8%, 0.86 19.3%, 0.945 21.8%, 1.01 24.2%, 1.059 26.9%, 1.091 29.7%, 1.106 32.9%, 1.103 37%, 1.069 43.6%, 1.017 53.2%, 0.994 60.8%, 0.989 70.8%, 1);
+  --t-instant: 80ms;  /* 按下、悬停变色 */
+  --t-fast: 140ms;    /* 菜单、提示、勾选 */
+  --t-base: 220ms;    /* 弹窗、标签指示器、展开 */
+  --t-slow: 360ms;    /* 抽屉、页面级转场 */
+  --t-spring: 460ms;  /* 配 --spring */
+  --t-bouncy: 640ms;  /* 配 --spring-bouncy */
+  /* 叙事时长：只给体验型、说服型页面的手法（fx.css），操作型界面不用 */
+  --t-scene: 800ms;   /* 进场、逐行升起、翻面、换场 */
+  --t-develop: 1600ms; /* 显影、图片退后、数字翻牌 */
+  /* 动效性格：东西"怎么出现"。每个方向文件都会改写这九个值，这里是不写方向时的默认（和瓷一样）。
+     手法只读这些变量，所以同一个"进场显现"在版式下是一刀裁出、在宣下是墨慢慢晕开、在果冻下是掉进来弹一下。 */
+  --m-shift: 8px;            /* 出现前往下偏多少 */
+  --m-scale: 1;              /* 出现前的缩放 */
+  --m-filter: none;          /* 出现前的滤镜：模糊、过曝 */
+  --m-clip: inset(-40px);    /* 出现前的裁切；-40px 是"不裁"，留出阴影的位置 */
+  --m-fade: 0;               /* 出现前的不透明度：1 表示不淡入，只靠裁切出现 */
+  --m-curve: var(--ease-out);
+  --m-time: .9;              /* 叙事时长的倍率 */
+  --m-gap: 40ms;             /* 一组里每个元素错开多久 */
+  --m-pause: 0ms;            /* 每三个一组，组间多停多久 */
+  /* 交互时间：反馈什么时候出现、停多久（规格见 references/interaction.md）。不是动效时长，减弱动效时不变 */
+  --delay-loader: 300ms;     /* 不到 300ms 的操作什么都不显示 */
+  --hold-loader: 500ms;      /* 加载提示一旦出现，至少停 500ms，防闪 */
+  --hold-done: 1200ms;       /* "已保存""已复制"停留 */
+  --delay-intent: 120ms;     /* 悬停意图：停 120ms 才展开 */
+  --grace: 300ms;            /* 离开宽限：300ms 内回来不关 */
+  --delay-tip: 450ms;        /* 文字提示首次出现的延迟 */
+  --topbar-h: 56px;          /* 吸顶栏高度，给 scroll-padding 用；页头更高时改这里 */
+
+  /* 层级 */
+  --z-sticky: 10; --z-dropdown: 30; --z-overlay: 40; --z-modal: 50; --z-toast: 60; --z-tooltip: 70;
+
+  /* 密度：默认"标准"。后台首选 compact，触屏和消费级用 comfortable */
+  --ctl-h-s: 28px; --ctl-h: 32px; --ctl-h-l: 40px; --ctl-h-xl: 48px;
+  --ctl-px: 12px; --row-h: 44px; --fs-base: var(--fs-md);
+
+  /* 滑块、开关上那颗小圆钮的影子（各方向通用） */
+  --shadow-thumb: 0 0 0 .5px oklch(0 0 0 / .1), 0 1px 3px oklch(0 0 0 / .24);
+
+  /* 胶囊圆角：方向可以把它改成 0（方角）或小圆角 */
+  --r-full: 999px;
+
+  /* 布局 */
+  --sidebar-w: 248px; --topbar-h: 52px; --measure: 68ch; --container: 1200px;
+}
+
+[data-density="compact"] {
+  --ctl-h-s: 24px; --ctl-h: 28px; --ctl-h-l: 36px; --ctl-px: 10px; --row-h: 36px; --fs-base: var(--fs-sm);
+}
+[data-density="comfortable"] {
+  --ctl-h-s: 32px; --ctl-h: 38px; --ctl-h-l: 46px; --ctl-px: 14px; --row-h: 52px; --fs-base: 15px;
+}
+@media (pointer: coarse) {
+  :root { --ctl-h-s: 36px; --ctl-h: 44px; --ctl-h-l: 48px; --row-h: 52px; }
+}
+
+/* 明暗：默认跟随系统；用 data-theme 强制。颜色变量都写成 light-dark(亮, 暗)，
+ * 所以给任意容器加 .scheme-dark 就能局部变暗（例如亮色页面里的暗色侧栏）。 */
+:root { color-scheme: light dark; }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+
+/* 由方向变量推导出的语义色，方向文件不用重复写 */
+:root, [data-dir] {
+  --brand-soft: color-mix(in oklch, var(--brand) 11%, transparent);
+  --brand-line: color-mix(in oklch, var(--brand) 32%, transparent);
+  --ok-soft:     color-mix(in oklch, var(--ok) 11%, transparent);
+  --warn-soft:   color-mix(in oklch, var(--warn) 14%, transparent);
+  --danger-soft: color-mix(in oklch, var(--danger) 9%, transparent);
+  --info-soft:   color-mix(in oklch, var(--info) 10%, transparent);
+  --ok-text:     light-dark(oklch(from var(--ok) 0.42 c h),     oklch(from var(--ok) 0.82 c h));
+  --warn-text:   light-dark(oklch(from var(--warn) 0.46 c h),   oklch(from var(--warn) 0.84 c h));
+  --danger-text: light-dark(oklch(from var(--danger) 0.48 c h), oklch(from var(--danger) 0.8 c h));
+  --info-text:   light-dark(oklch(from var(--info) 0.44 c h),   oklch(from var(--info) 0.82 c h));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-instant: 0ms; --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; --t-spring: 0ms; --t-bouncy: 0ms; --t-scene: 0ms; --t-develop: 0ms; }
+}

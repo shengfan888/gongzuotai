@@ -1,0 +1,70 @@
+name: shengfan
+x-app: &app
+  build: .
+  image: shengfan-workbench:local
+  init: true
+  restart: unless-stopped
+  env_file:
+    - .env.production
+  environment: &environment
+    APP_MODE: live
+    APP_ENV: production
+    DATA_DIR: /app/.data
+    DATABASE_URL: postgresql://shengfan_runtime:${RUNTIME_DATABASE_PASSWORD:?Set a separate random runtime database password}@postgres:5432/shengfan
+    APP_SECRET: ${APP_SECRET:?Set a random APP_SECRET with at least 32 characters}
+    WORKER_TOKEN: ${WORKER_TOKEN:?Set a separate random WORKER_TOKEN}
+    PDF_BROWSER_PATH: /usr/bin/chromium
+    MIGRATIONS_MODE: external
+  volumes:
+    - application_data:/app/.data
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shengfan
+      POSTGRES_USER: shengfan_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shengfan_owner -d shengfan"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["node", "--import", "tsx", "scripts/provision-runtime.ts"]
+    environment:
+      <<: *environment
+      DATABASE_URL: postgresql://shengfan_owner:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/shengfan
+      RUNTIME_DATABASE_PASSWORD: ${RUNTIME_DATABASE_PASSWORD:?Set a separate random runtime database password}
+      MIGRATIONS_MODE: auto
+  web:
+    <<: *app
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    <<: *app
+    command: ["node", "--import", "tsx", "scripts/worker.ts"]
+    environment:
+      <<: *environment
+      WORKER_URL: http://web:3000
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  database_data:
+  application_data:

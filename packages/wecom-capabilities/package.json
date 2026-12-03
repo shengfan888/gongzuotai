@@ -1,0 +1,28 @@
+{
+  "name": "@shengfan/wecom-capabilities",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts",
+    "start": "node --env-file-if-exists=.env.service dist/server.js",
+    "agent": "node --env-file-if-exists=.env.agent dist/agent.js",
+    "login:claw": "node --env-file-if-exists=.env.service dist/claw-login.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "qrcode-terminal": "0.12.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

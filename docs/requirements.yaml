@@ -1,0 +1,667 @@
+{
+  "baseline": "晟帆国旅 v1.0",
+  "review_date": "2026-11-28",
+  "scope": "本地实现与合成验证；真实集成、资料和部署按边界分别验收",
+  "source": "docs/reference/specification-v1.txt",
+  "frontend_stage": "testing_integration",
+  "frontend_policy": "docs/FRONTEND-TESTING.md",
+  "pages": "docs/routes.json",
+  "verification_record": "docs/ACCEPTANCE.md",
+  "tasks": [
+    {
+      "id": "D-01",
+      "title": "D-01 冻结唯一需求字典和实施基线",
+      "dependency": "依赖：无。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "唯一字典、三业务范围、页面/任务依赖、渠道状态与正式运行条件。",
+      "implementation": [
+        "docs/domain-dictionary.json",
+        "docs/routes.json",
+        "docs/task-specs.json",
+        "docs/integration-register.json",
+        "docs/decisions"
+      ],
+      "targeted_checks": [],
+      "acceptance_boundary": "真实经营参数与责任人员需业务方提供。"
+    },
+    {
+      "id": "D-02",
+      "title": "D-02 工程脚手架与持续集成",
+      "dependency": "依赖：D-01。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "网站与worker、隔离演示、配置、结构化请求编号与失败分类、CI和构建。",
+      "implementation": [
+        "package.json",
+        "next.config.ts",
+        "scripts/dev.ts",
+        "scripts/preview.ts",
+        ".github/workflows/check.yml",
+        "src/app/api/[...path]/route.ts"
+      ],
+      "targeted_checks": [],
+      "acceptance_boundary": "远端CI尚未触发；目标服务器待提供。"
+    },
+    {
+      "id": "D-03",
+      "title": "D-03 数据库迁移与跨模块不变量",
+      "dependency": "依赖：D-02。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "正向迁移、复合外键、唯一性、不可变版本、幂等与金额约束；隔离恢复回退。",
+      "implementation": [
+        "src/lib/db.ts",
+        "migrations",
+        "docs/domain-dictionary.json",
+        "docs/DEPLOYMENT.md"
+      ],
+      "targeted_checks": [
+        "tests/core.test.ts",
+        "tests/commerce.test.ts"
+      ],
+      "acceptance_boundary": "生产PostgreSQL迁移和恢复需目标环境验收。"
+    },
+    {
+      "id": "D-04",
+      "title": "D-04 手机号验证与账户生命周期",
+      "dependency": "依赖：D-03。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "验证码生命周期、加密手机号、账户身份切换、号码重新验证与人工恢复工单。",
+      "implementation": [
+        "src/lib/auth.ts",
+        "src/lib/content.ts",
+        "src/lib/operations.ts",
+        "src/components/application.tsx"
+      ],
+      "targeted_checks": [
+        "tests/core.test.ts"
+      ],
+      "acceptance_boundary": "真实短信送达和账号恢复证明由实际渠道/人员核对。"
+    },
+    {
+      "id": "D-05",
+      "title": "D-05 组织项目角色与字段级授权",
+      "dependency": "依赖：D-03；D-04。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "组织和项目邀请、期限与撤权；受限项目、文件、成本、反馈身份特殊授权；任务运行时重验。",
+      "implementation": [
+        "src/lib/access.ts",
+        "src/lib/project-members.ts",
+        "src/lib/organizations.ts",
+        "src/lib/dispatch.ts",
+        "src/lib/worker.ts"
+      ],
+      "targeted_checks": [
+        "tests/organizations.test.ts",
+        "tests/platform-completion.test.ts",
+        "tests/expert.test.ts"
+      ],
+      "acceptance_boundary": "正式岗位和权限需实名人员配置。"
+    },
+    {
+      "id": "D-06",
+      "title": "D-06 受限文件上传与媒体处理底座",
+      "dependency": "依赖：D-03；D-05。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "上传意图、签名凭据、完成确认、hash重试去重、过期清理、原件/展示副本/缩略图、文档隔离与按次鉴权。",
+      "implementation": [
+        "src/lib/upload-protocol.ts",
+        "src/lib/uploads.ts",
+        "src/lib/document-upload.ts",
+        "src/lib/storage.ts",
+        "src/components/assets.tsx",
+        "src/lib/asset-scanning.ts",
+        "migrations/026_asset_scanning.sql"
+      ],
+      "targeted_checks": [
+        "tests/platform-completion.test.ts",
+        "tests/operations-completion.test.ts"
+      ],
+      "acceptance_boundary": "格式解析和人工安全复核不等同外部杀毒；正式对象存储待桶验证。",
+      "current_followup_boundary": "配置 ClamAV 后对原件和派生文件实际排队扫描；引擎和定义库未配置时不声称已病毒扫描。"
+    },
+    {
+      "id": "D-07",
+      "title": "D-07 三业务线公开站点与设计系统",
+      "dependency": "依赖：D-02；D-05；D-06。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "三业务同级官网、需求入口、模板/案例/资源筛选、收藏与授权素材、可访问空态。",
+      "implementation": [
+        "src/components/public-site.tsx",
+        "src/components/public-catalog.tsx",
+        "src/components/public-case.tsx",
+        "src/app/globals.css",
+        "DESIGN.md"
+      ],
+      "targeted_checks": [
+        "tests/content-completion.test.ts"
+      ],
+      "acceptance_boundary": "真实案例、照片、品牌资质、经营范围与联系信息待核验填入。"
+    },
+    {
+      "id": "D-08",
+      "title": "D-08 运营CMS字典和服务内容审核",
+      "dependency": "依赖：D-03；D-05；D-06；D-07。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "场景/类别/schema/模板/服务时段/投诉/值班配置版本，编辑审核发布分权与回滚，生效配置驱动真实表单。",
+      "implementation": [
+        "src/lib/cms.ts",
+        "src/lib/cms-configuration.ts",
+        "src/components/cms-views.tsx",
+        "migrations/019_cms_completion.sql"
+      ],
+      "targeted_checks": [
+        "tests/cms.test.ts"
+      ],
+      "acceptance_boundary": "实际承诺需证据；值班人员与服务时段待业务确认。"
+    },
+    {
+      "id": "D-09",
+      "title": "D-09 供应商邀请主体与联系人验证",
+      "dependency": "依赖：D-04；D-05；D-06；D-08。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "供应商邀请认领、重复主体加入、代录与本人确认，本机中英文OCR候选逐项确认后写入申请草稿。",
+      "implementation": [
+        "src/lib/resources.ts",
+        "src/lib/resources-recognition.ts",
+        "src/components/supplier-recognition.tsx",
+        "migrations/022_supplier_recognition.sql"
+      ],
+      "targeted_checks": [
+        "tests/resources-participation.test.ts",
+        "tests/resources-completion.test.ts",
+        "scripts/verify-local-ocr.ts"
+      ],
+      "acceptance_boundary": "OCR不验证证件真伪；实际供应商主体与资质仍由授权人员核查。"
+    },
+    {
+      "id": "D-10",
+      "title": "D-10 分类资源与可售规格录入",
+      "dependency": "依赖：D-08；D-09。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "分类schema、资源SKU、条件/时长/提前量/取消规则、同源库存、分类切换预览复制与未知信息。 条件显示/追加必填仅允许安全等于与包含，前后端共用。",
+      "implementation": [
+        "src/lib/resources-schema.ts",
+        "src/lib/resources.ts",
+        "src/lib/resources-completion.ts",
+        "src/components/resource-views.tsx",
+        "src/lib/resources-field-rules.ts",
+        "src/lib/resources-draft-cache.ts"
+      ],
+      "targeted_checks": [
+        "tests/resources-participation.test.ts",
+        "tests/resources-extensions.test.ts",
+        "tests/resources-conditions.test.ts"
+      ],
+      "acceptance_boundary": "真实资源规格由供应商维护。",
+      "current_followup_boundary": "已有资源编辑离线草稿按允许字段恢复，服务器版本变化须核对；敏感资料不缓存。"
+    },
+    {
+      "id": "D-11",
+      "title": "D-11 供应商价格档期与共享库存",
+      "dependency": "依赖：D-03；D-10。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "单价、固定费、容量、多阶梯/折扣、适用有效期；日历可用/禁用、可信共享池占位及到期释放。",
+      "implementation": [
+        "src/lib/resources-inventory.ts",
+        "src/lib/resources.ts",
+        "src/components/pricing-editor.tsx"
+      ],
+      "targeted_checks": [
+        "tests/resources-completion.test.ts",
+        "tests/resources-participation.test.ts"
+      ],
+      "acceptance_boundary": "只有真实渠道验证才构成供应商实时库存；默认询价/人工确认。"
+    },
+    {
+      "id": "D-12",
+      "title": "D-12 首资源六步向导与拍照上传引导",
+      "dependency": "依赖：D-06；D-09；D-10；D-11。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "首资源向导续填、失焦保存、冲突保留输入、相机/相册、槽位正误示意、旋转裁剪副本与无法提供原因、语音转写确认。",
+      "implementation": [
+        "src/components/resource-views.tsx",
+        "src/components/resource-completion-views.tsx",
+        "src/components/supplier-draft-form.tsx",
+        "src/components/speech-draft.tsx",
+        "src/lib/resources-photo.ts"
+      ],
+      "targeted_checks": [
+        "tests/resources-completion.test.ts"
+      ],
+      "acceptance_boundary": "实际手机相机和麦克风/浏览器语音服务需设备验证；示意图不作为资源证据。"
+    },
+    {
+      "id": "D-13",
+      "title": "D-13 供应商审核上架到期与批量维护",
+      "dependency": "依赖：D-09；D-10；D-12；D-11。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "字段审核、版本差异、补正/复审、材料到期、暂停影响项目；分类导入、逐行错误、冲突选择和草稿回滚。 类别复核周期经CMS发布后在下一次确认生效，默认90天，旧日期保持。",
+      "implementation": [
+        "src/lib/resources.ts",
+        "src/lib/resources-completion.ts",
+        "src/components/resource-completion-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/resources-extensions.test.ts",
+        "tests/resources-completion.test.ts",
+        "tests/resources-conditions.test.ts"
+      ],
+      "acceptance_boundary": "真实有效日期、审批人和资源事实须由业务人员维护。"
+    },
+    {
+      "id": "D-14",
+      "title": "D-14 需求项目与八步服务状态",
+      "dependency": "依赖：D-05；D-08。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "需求草稿/确认、顾问分派接单、八阶段门禁、暂停取消恢复、成员邀请与项目时间线。",
+      "implementation": [
+        "src/lib/project.ts",
+        "src/lib/project-members.ts",
+        "src/lib/operations.ts",
+        "src/components/project-views.tsx",
+        "src/components/project-access-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/core.test.ts",
+        "tests/platform-completion.test.ts"
+      ],
+      "acceptance_boundary": "首响时间来自人工实际回应登记，不冒充短信已送达。"
+    },
+    {
+      "id": "D-15",
+      "title": "D-15 DIY模板资源地图与时间线",
+      "dependency": "依赖：D-07；D-13；D-14。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "模板/自由编排、替换/备选/复制一天/撤销重做、稳定ID与并行时间、资源版本绑定和发布前复核。",
+      "implementation": [
+        "src/lib/project.ts",
+        "src/lib/planner-state.ts",
+        "src/components/planner-editor.tsx",
+        "src/components/project-views.tsx",
+        "src/lib/routes.ts",
+        "src/components/route-checker.tsx",
+        "tests/routes.test.ts"
+      ],
+      "targeted_checks": [
+        "tests/content-completion.test.ts",
+        "tests/planner-resource-version.test.ts"
+      ],
+      "acceptance_boundary": "地图为明确地址示意；真实导航与交通时长需地理渠道。",
+      "current_followup_boundary": "OSRM原生路线查询已实现并验证本机协议；实际授权路网服务及坐标质量需另行核验，非实时路况/现场导航。"
+    },
+    {
+      "id": "D-16",
+      "title": "D-16 确定性预算约束与可解释推荐",
+      "dependency": "依赖：D-11；D-15。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "最小货币单位、固定精度、人数/容量/阶梯/折扣统一估价，缺价保留，事实约束推荐。",
+      "implementation": [
+        "src/lib/pricing.ts",
+        "src/lib/planning-rules.ts",
+        "src/components/pricing-editor.tsx"
+      ],
+      "targeted_checks": [
+        "tests/core.test.ts",
+        "tests/resources-participation.test.ts"
+      ],
+      "acceptance_boundary": "估算不构成销售报价或库存保证。"
+    },
+    {
+      "id": "D-17",
+      "title": "D-17 方案分支比较确认与并发保存",
+      "dependency": "依赖：D-15；D-16。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "A/B分支逐项比较、并发409与本地输入保留、选择报价版、发布快照、双revision切换执行基线。",
+      "implementation": [
+        "src/lib/project.ts",
+        "src/lib/commerce.ts",
+        "src/components/planner-editor.tsx"
+      ],
+      "targeted_checks": [
+        "tests/core.test.ts",
+        "tests/planner-resource-version.test.ts",
+        "tests/commerce.test.ts"
+      ],
+      "acceptance_boundary": "对方明确认可和采购预订条件须真实完成。"
+    },
+    {
+      "id": "D-18",
+      "title": "D-18 按对象报价与内部成本权限",
+      "dependency": "依赖：D-05；D-16；D-17。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "销售/采购报价与内部成本隔离、税费有效期、发送接受拒绝和不可变修订。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/components/commerce-views.tsx",
+        "migrations/015_commerce_completion.sql"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts"
+      ],
+      "acceptance_boundary": "正式金额/税务口径由商务和财务确认。"
+    },
+    {
+      "id": "D-19",
+      "title": "D-19 合同销售订单与签署证据",
+      "dependency": "依赖：D-17；D-18。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "合同审阅、双方签署证据、生效、补充协议；销售订单与逐项履约状态。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/components/commerce-completion-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts",
+        "scripts/acceptance.ts"
+      ],
+      "acceptance_boundary": "电子签渠道未接；人工文件签署流程已实现，不伪造电子签回执。"
+    },
+    {
+      "id": "D-20",
+      "title": "D-20 采购询价接单与预订确认",
+      "dependency": "依赖：D-11；D-13；D-18；D-19。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "询价回应/比选、采购审批接单、预订截止、部分确认/缺口解决、影响与历史记录。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/lib/resources-inventory.ts",
+        "src/components/commerce-completion-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts",
+        "scripts/acceptance.ts"
+      ],
+      "acceptance_boundary": "实际档期和供应商确认须按真实凭据核验。"
+    },
+    {
+      "id": "D-21",
+      "title": "D-21 收付款退款与供应商结算",
+      "dependency": "依赖：D-18；D-19；D-20。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "收应付款分开、独立财务复核、退款上限重试、对账结算发票、加密收款账户审核；可配置签名支付回调及异常队列。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/lib/commerce-gateway.ts",
+        "migrations/024_payment_gateway.sql",
+        "src/components/commerce-completion-views.tsx",
+        "src/lib/commerce-provider.ts",
+        "tests/commerce-provider.test.ts"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts",
+        "tests/commerce-gateway.test.ts"
+      ],
+      "acceptance_boundary": "尚无实际商户/网关账号；未发生真实收款退款；微信支付宝适配不计为已接通。",
+      "current_followup_boundary": "可配置商户下单/查询/退款出站请求、签名回执及不确定结果恢复；具体商户实网交易未启用。"
+    },
+    {
+      "id": "D-22",
+      "title": "D-22 分对象协作页面与发布确认",
+      "dependency": "依赖：D-05；D-17；D-18；D-20。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "本方视图、预览同一过滤服务、不可变发布、received与decision分开、乐观并发和限定文件下载。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/components/commerce-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts"
+      ],
+      "acceptance_boundary": "渠道通知不代替各方明确认可。"
+    },
+    {
+      "id": "D-23",
+      "title": "D-23 协作备注需求变更与成果验收",
+      "dependency": "依赖：D-20；D-22。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "定位批注、普通协作与决策变更分开、影响行动落实门禁、受派人交付及独立验收。",
+      "implementation": [
+        "src/lib/commerce.ts",
+        "src/components/commerce-completion-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/commerce.test.ts"
+      ],
+      "acceptance_boundary": "真实执行证据需责任人上传核对。"
+    },
+    {
+      "id": "D-24",
+      "title": "D-24 参与者报名代理登记与候补",
+      "dependency": "依赖：D-04；D-05；D-14。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "本人/同行/儿童监护/代登记认领、容量候补、取消释放资格、四种人数和计费确认。",
+      "implementation": [
+        "src/lib/participation.ts",
+        "src/lib/participation-completion.ts",
+        "src/components/participant-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/resources-participation.test.ts",
+        "tests/resources-extensions.test.ts",
+        "scripts/acceptance-special-services.ts"
+      ],
+      "acceptance_boundary": "实际代登记授权与已采购退改由组织者/运营处理。"
+    },
+    {
+      "id": "D-25",
+      "title": "D-25 个人活动签到通知与资料领取",
+      "dependency": "依赖：D-06；D-22；D-24。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "个人活动偏好、动态签到/补签、离线operation_id回传去重、通知资料授权与撤回、不依赖购买报告。 刷新后恢复同一操作编号，账户隔离、24小时过期，现场码和原因重填。",
+      "implementation": [
+        "src/lib/participation-completion.ts",
+        "src/lib/activity-delivery.ts",
+        "src/components/activity-delivery-views.tsx",
+        "src/lib/checkin-retry.ts",
+        "src/lib/notifications.ts",
+        "src/components/notification-center.tsx",
+        "tests/notifications.test.ts"
+      ],
+      "targeted_checks": [
+        "tests/activity-delivery.test.ts",
+        "tests/resources-completion.test.ts"
+      ],
+      "acceptance_boundary": "真实短信送达未配置；失败与人工通知有明确状态。",
+      "current_followup_boundary": "业务通知订阅、验证绑定、队列和送达回执已实现；真实渠道待配置；收到不等于同意。"
+    },
+    {
+      "id": "D-26",
+      "title": "D-26 匿名反馈服务评价与投诉闭环",
+      "dependency": "依赖：D-05；D-24；D-25。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "调查/服务评价/投诉分对象、匿名投影/导出/小样本保护、特殊身份查阅审计、投诉编号责任人轨迹和改进任务。",
+      "implementation": [
+        "src/lib/participation.ts",
+        "src/lib/participation-completion.ts",
+        "src/components/participant-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/resources-completion.test.ts",
+        "tests/resources-participation.test.ts"
+      ],
+      "acceptance_boundary": "投诉处理和特殊身份查阅仅由获授权人员执行。"
+    },
+    {
+      "id": "D-27",
+      "title": "D-27 私人旅行场景与签证保险旅拍工单",
+      "dependency": "依赖：D-14；D-17；D-19；D-20；D-23；D-24。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "家庭与旅拍需求、签证保险受限清单与实际凭据、样片/修改/成品确认、服务版本和再确认。",
+      "implementation": [
+        "src/lib/service-cases.ts",
+        "src/lib/service-workflow.ts",
+        "src/components/service-case-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/content-service-cases.test.ts",
+        "scripts/acceptance-special-services.ts"
+      ],
+      "acceptance_boundary": "真实签证受理、保险承保与拍摄交付不能由演示替代。"
+    },
+    {
+      "id": "D-28",
+      "title": "D-28 企业活动扩展与制作交付链",
+      "dependency": "依赖：D-14；D-17；D-19；D-20；D-23；D-24。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "企业场景、勘场/布局/进场/彩排/撤场、设计生产文件/打样/收货补发、人员排班与礼品确认。",
+      "implementation": [
+        "src/lib/service-cases.ts",
+        "src/lib/service-workflow.ts",
+        "src/components/service-case-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/content-service-cases.test.ts",
+        "scripts/acceptance.ts"
+      ],
+      "acceptance_boundary": "真实场地、讲师、制作交付与现场证据待实际项目验证。"
+    },
+    {
+      "id": "D-29",
+      "title": "D-29 VIP接待六服务与私密协调",
+      "dependency": "依赖：D-14；D-17；D-19；D-20；D-23。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "VIP默认restricted、服务工单独立授权、接送/车辆/酒店/私宴/导览再确认；健康仅流程协助。",
+      "implementation": [
+        "src/lib/access.ts",
+        "src/lib/service-cases.ts",
+        "src/lib/service-workflow.ts",
+        "migrations/014_platform_completion.sql"
+      ],
+      "targeted_checks": [
+        "tests/platform-completion.test.ts",
+        "tests/content-service-cases.test.ts",
+        "scripts/acceptance-special-services.ts"
+      ],
+      "acceptance_boundary": "真实嘉宾授权、接待和医疗协助需业务人员确认；不生成诊疗承诺。"
+    },
+    {
+      "id": "D-30",
+      "title": "D-30 管家执行就绪检查与运营收尾",
+      "dependency": "依赖：D-21；D-22；D-23；D-25；D-26；D-27；D-28；D-29。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "主岗/备岗分别接受交接、执行前资源人员通知变更检查、现场异常闭合和口径明确的经营指标。",
+      "implementation": [
+        "src/lib/operations-readiness.ts",
+        "src/lib/operations-metrics.ts",
+        "src/components/readiness-views.tsx",
+        "migrations/020_operations_readiness.sql"
+      ],
+      "targeted_checks": [
+        "tests/operations-completion.test.ts",
+        "scripts/acceptance.ts"
+      ],
+      "acceptance_boundary": "真实执行、通知送达及值班安排由运营落地。"
+    },
+    {
+      "id": "D-31",
+      "title": "D-31 七类免费报告与安全生成导出",
+      "dependency": "依赖：D-06；D-16；D-17；D-22；D-26；D-30。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "七类权限过滤事实包、指定源版本、缺失提示、异步草稿/审阅批准/修订副本、冻结版式和实际PDF导出。",
+      "implementation": [
+        "src/lib/reports.ts",
+        "src/lib/ai.ts",
+        "src/lib/worker.ts",
+        "src/components/report-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/platform-completion.test.ts",
+        "tests/operations-completion.test.ts",
+        "scripts/acceptance.ts"
+      ],
+      "acceptance_boundary": "AI网关未配时为确定性事实模板；真实模型能力未验。"
+    },
+    {
+      "id": "D-32",
+      "title": "D-32 付费模板商城订单与权益",
+      "dependency": "依赖：D-21；D-31。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "模板版本独立审核发布、项目资料预览、订单/权益/退款分开、历史报告与重复下载权限。",
+      "implementation": [
+        "src/lib/report-catalog.ts",
+        "src/lib/reports.ts",
+        "src/components/report-catalog-views.tsx"
+      ],
+      "targeted_checks": [
+        "tests/operations-completion.test.ts",
+        "tests/core.test.ts"
+      ],
+      "acceptance_boundary": "真实商品定价、付款渠道和财务开通责任人待配置。"
+    },
+    {
+      "id": "D-33",
+      "title": "D-33 专家定制服务范围与交付",
+      "dependency": "依赖：D-21；D-23；D-31；D-32。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "客户范围接受、专家接单、预付款/核验账期门禁、资料请求、附件多版本、修改/验收/追加报价及项目事实变更。",
+      "implementation": [
+        "src/lib/expert-completion.ts",
+        "src/components/expert-views.tsx",
+        "migrations/018_expert_completion.sql"
+      ],
+      "targeted_checks": [
+        "tests/expert.test.ts"
+      ],
+      "acceptance_boundary": "真实专家与交付合同需业务方配置；不会自动扣款。"
+    },
+    {
+      "id": "D-34",
+      "title": "D-34 案例社区分享增长与个人资料管理",
+      "dependency": "依赖：D-07；D-08；D-13；D-24；D-25；D-26；D-31。",
+      "state": "local_implemented_external_acceptance_pending",
+      "behavior": "脱敏案例/照片/纪念卡、独立审核撤回、点赞收藏、问答讨论投票举报、隐私申请和服务端分享归因。",
+      "implementation": [
+        "src/lib/content.ts",
+        "src/lib/content-completion.ts",
+        "src/components/content-community.tsx",
+        "src/components/publication-manager.tsx"
+      ],
+      "targeted_checks": [
+        "tests/content-completion.test.ts"
+      ],
+      "acceptance_boundary": "真实社交直发未配置；访问cookie不等同自然人数。"
+    },
+    {
+      "id": "D-35",
+      "title": "D-35 三业务线端到端验收与真实试点",
+      "dependency": "依赖：D-07；D-08；D-09；D-10；D-12；D-11；D-13；D-14；D-15；D-16；D-17；D-18；D-19；D-20；D-21；D-22；D-23；D-24；D-25；D-26；D-27；D-28；D-29；D-30；D-31；D-32；D-33；D-34。",
+      "state": "local_synthetic_verified_external_pilot_pending",
+      "behavior": "企业完整链路、家庭登记旅拍、VIP改期隔离的合成HTTP演练；角色权限负向和手机界面。",
+      "implementation": [
+        "scripts/acceptance.ts",
+        "scripts/acceptance-special-services.ts",
+        "tests",
+        "docs/ACCEPTANCE.md"
+      ],
+      "targeted_checks": [],
+      "acceptance_boundary": "真实三业务小规模试点及实际设备/渠道验证仍待组织，不能计为完成。"
+    },
+    {
+      "id": "D-36",
+      "title": "D-36 部署恢复监控与运营交接",
+      "dependency": "依赖：D-35。",
+      "state": "packaged_production_deployment_pending",
+      "behavior": "可复现本地构建、升级前备份、数据库附件校验及隔离恢复、失败/积压提醒、部署与回退手册。",
+      "implementation": [
+        "Dockerfile",
+        "compose.yaml",
+        "scripts/backup.ts",
+        "scripts/restore.ts",
+        "docs/DEPLOYMENT.md",
+        "docs/OPERATIONS.md"
+      ],
+      "targeted_checks": [],
+      "acceptance_boundary": "正式服务器/HTTPS/PostgreSQL/S3部署、迁移、观察和值班需实际环境；当前未上线。"
+    }
+  ],
+  "current_followup": "docs/ENVIRONMENT-COMPLETION.md",
+  "cross_cutting": {
+    "pagination": {
+      "implementation": [
+        "src/lib/paging.ts",
+        "src/lib/lists.ts",
+        "src/lib/list-contract.ts"
+      ],
+      "contract": "授权后 cursor/limit 分页，默认20条、最多100条，选中实体独立读取。"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+'use client';
+import {useState} from 'react';
+import {useEntityList,ListPager} from './list-pagination';
+import Link from 'next/link';
+import {type Item,type Command,Panel,Notice,Empty,Badge,ActionForm,ActionButton,date} from './ui';
+
+export function ContentReportForm({type,id,command}:{type:'publication'|'message';id:string;command:Command}){return <ActionForm title="举报内容" action="content.report" command={command} base={{target_type:type,target_id:id}} fields={[{name:'reason',label:'问题与具体依据（至少 5 字）',type:'textarea',required:true}]} description="举报仅向处理人员开放，处理进度可在个人设置中查看。"/>}
+export function DiscussionView({workspace:w,user,command,projectId,publicationId,itemId,planId}:{workspace:Item;user:Item|null;command:Command;projectId?:string;publicationId?:string;itemId?:string;planId?:string}){
+ const threadPage=useEntityList('discussionThreads',{initialRows:w.discussionThreads||[],projectId:publicationId?null:projectId,filters:{publication_id:publicationId,project_id:projectId,item_id:itemId}}),threads=threadPage.items;
+ return <Panel title={publicationId?'公开问答':itemId?'这项安排的讨论':'一起商量'} description={publicationId?'问题与回复审核后公开，请勿填写身份、联系或医疗资料。':'仅本活动有资格的参与者与组织者可见。讨论不自动改变正式安排。'}>
+ {user?<ActionForm title={publicationId?'提出公开问题':'发起讨论'} action="discussion.create" command={command} base={publicationId?{scope:'public',publication_id:publicationId}:{scope:'project',project_id:projectId,...(itemId?{item_id:itemId,plan_revision_id:planId}:{})}} fields={[{name:'title',label:'主题',required:true},{name:'body',label:'具体内容',type:'textarea',required:true}]}/>:<Link className="btn" href="/login">登录后参与问答</Link>}
+ {threads.map((t:Item)=><article className="sf-feedback sf-stack" key={t.id}><h3>{t.title}</h3>{t.item_id&&<p className="sf-muted">关联安排：{t.item_name||'已调整的历史安排'} · 原版本保留</p>}<ThreadMessages threadId={t.id} projectId={publicationId?null:projectId} user={user} command={command}/>{user&&<ActionForm title="回复讨论" action="discussion.message" command={command} base={{thread_id:t.id}} fields={[{name:'body',label:'回复内容',type:'textarea',required:true}]}/>}</article>)}
+ {!threads.length&&<Empty title="还没有讨论" text={publicationId?'审核通过的问题会出现在这里。':'可以从一个具体想法开始。'}/>}<ListPager list={threadPage}/>
+ </Panel>;
+}
+function VoteForm({poll,mine,command}:{poll:Item;mine:Item[];command:Command}){
+ const [person,setPerson]=useState(mine[0]?.id||''),[choice,setChoice]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const current=poll.my_votes?.find((v:Item)=>v.participation_id===person)?.option_index;
+ return <form className="sf-stack" onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{await command('poll.vote',{id:poll.id,participation_id:person,option_index:Number(choice===''?current:choice)});setChoice('')}catch(e){setError((e as Error).message)}finally{setBusy(false)}}}>
+ <label className="field"><span className="label">为哪位参与者选择</span><select className="select" value={person} onChange={e=>{setPerson(e.target.value);setChoice('')}}>{mine.map(p=><option key={p.id} value={p.id}>{p.name||'已授权参与者'}</option>)}</select></label>
+ <p className="sf-muted">当前选择：{current==null?'尚未投票':poll.options[current]}。再次提交会替换这一位参与者的选择。</p>
+ <label className="field"><span className="label">我的选择</span><select className="select" required value={choice===''?String(current??''):choice} onChange={e=>setChoice(e.target.value)}><option value="">请选择</option>{poll.options.map((s:string,i:number)=><option key={i} value={i}>{s}</option>)}</select></label>
+ {error&&<Notice tone="danger">{error}</Notice>}<button className="btn" disabled={busy}>{busy?'正在记录…':current==null?'提交选择':'更新选择'}</button></form>;
+}
+export function CommunityView({workspace:w,project:p,user,command}:{workspace:Item;project:Item;user:Item;command:Command}){
+ const mine:Item[]=(w.participations||[]).filter((r:Item)=>r.project_id===p.id&&(r.account_user_id===user.id||r.registered_by===user.id||r.owner_user_id===user.id)&&r.registration_state==='confirmed');
+ const pollPage=useEntityList('polls',{initialRows:w.polls||[],projectId:p.id}),polls=pollPage.items,canManage=user.role==='ops'||p.created_by===user.id||(user.role==='client'&&p.customer_org_id===user.org_id&&['owner','editor','client','approver'].includes(p.member_role));
+ return <div className="sf-grid-2"><DiscussionView workspace={w} user={user} command={command} projectId={p.id}/><Panel title="活动偏好投票" description="每位实际参与者拥有一票；授权代理可以分别操作。投票不自动变更方案、报价或订单。">
+ {canManage&&<ActionForm title="发起投票" action="poll.create" command={command} base={{project_id:p.id}} fields={[{name:'title',label:'投票主题',required:true},{name:'options',label:'选项（每行一项，2 至 8 项）',type:'textarea',required:true},{name:'closes_at',label:'截止时间（本机时区）',type:'datetime-local',required:true},{name:'result_visibility',label:'结果可见范围',type:'select',defaultValue:'participants',options:[{value:'participants',label:'本活动参与者和组织者'},{value:'organizers',label:'仅组织者'}]}]} transform={v=>({...v,options:v.options.split('\n').map((s:string)=>s.trim()).filter(Boolean),closes_at:new Date(v.closes_at).toISOString()})}/>}
+ {polls.map((poll:Item)=><article className="sf-feedback sf-stack" key={poll.id}><h3>{poll.title}</h3><p className="sf-muted">{poll.closed?'已截止':'截止时间'} · {date(poll.closes_at)} · {poll.result_visibility==='organizers'?'结果仅组织者可见':'结果对本活动可见'}</p>{poll.options.map((s:string,i:number)=><div className="sf-progress-row" key={i}><span>{s}</span><span className="num">{poll.results?poll.results[i]+' 票':'结果未向当前身份开放'}</span></div>)}{poll.results&&<p className="sf-muted">共 {poll.results.reduce((a:number,b:number)=>a+b,0)} 位参与者已选择</p>}{!poll.closed&&mine.length>0?<VoteForm poll={poll} mine={mine} command={command}/>:<Notice>{poll.closed?'投票已截止，已记录的选择保留。':'完成参加确认后，可为自己或已授权代理的参加人投票。'}</Notice>}{poll.closed&&poll.my_votes?.map((v:Item)=><p className="sf-muted" key={v.participation_id}>{mine.find(m=>m.id===v.participation_id)?.name||'授权参与者'}：{poll.options[v.option_index]}</p>)}</article>)}
+ {!polls.length&&<Empty title="暂无投票"/>}<ListPager list={pollPage}/></Panel></div>;
+}
+
+function ThreadMessages({threadId,projectId,user,command}:{threadId:string;projectId?:string|null;user:Item|null;command:Command}){const list=useEntityList('discussionMessages',{projectId,filters:{thread_id:threadId}});return <>{list.items.map((m:Item)=><div className="sf-stack" key={m.id}><p className="sf-preserve">{m.body}</p><div className="sf-actions"><span className="sf-muted">{m.display_name} · {date(m.created_at)}</span>{m.moderation_state!=='visible'&&<Badge value={m.moderation_state}/>}</div>{m.moderation_reason&&m.moderation_state!=='visible'&&<p className="sf-muted">审核说明：{m.moderation_reason}</p>}{user&&<div className="sf-actions">{m.can_withdraw&&<ActionButton action="discussion.withdraw" payload={{id:m.id}} command={command}>撤回我的内容</ActionButton>}{m.moderation_state==='visible'&&<ContentReportForm type="message" id={m.id} command={command}/>}</div>}</div>)}<ListPager list={list}/></>}

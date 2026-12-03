@@ -1,0 +1,68 @@
+import {createHash,randomUUID} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {z} from 'zod';
+import {type Actor,type CommandContext,type Database,type Payload,type Sql,DomainError,invariant} from './contracts';
+import {getFile} from './storage';
+import {withPrivateMaterial} from './private-materials';
+
+const execute=promisify(execFile),sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
+const maxFileSize=20*1024*1024;
+export function assetScanConfigured(){return (process.env.ASSET_SCAN_MODE||'disabled')!=='disabled';}
+type ScanCapability={mode:string;configured:boolean;available:boolean;engine:string;reason:string};
+let capabilityCache:{key:string;until:number;value:ScanCapability}|undefined;
+export async function assetScanCapability():Promise<ScanCapability>{
+ const mode=process.env.ASSET_SCAN_MODE||'disabled',driver=process.env.CLAMAV_DRIVER||'clamscan',binary=process.env.CLAMAV_BINARY||driver,key=[mode,driver,binary,process.env.CLAMAV_DATABASE].join('|');if(capabilityCache?.key===key&&capabilityCache.until>Date.now())return capabilityCache.value;
+ let value:ScanCapability={mode,configured:mode!=='disabled',available:false,engine:driver,reason:'未配置病毒扫描。当前只做文件格式检查，不能视为已完成病毒扫描。'};
+ if(mode!=='disabled')try{invariant(mode==='clamav'&&['clamscan','clamdscan'].includes(driver),'病毒扫描配置无效。');const result=await execute(binary,[...(driver==='clamscan'&&process.env.CLAMAV_DATABASE?['--database='+process.env.CLAMAV_DATABASE]:[]),'--version'],{timeout:2500,windowsHide:true,maxBuffer:16384});invariant(/ClamAV\s+[\w.-]+\/\d+\//i.test(result.stdout),'ClamAV 病毒定义库尚未就绪。');value={mode,configured:true,available:true,engine:driver,reason:'本机 ClamAV 已可用；每个文件以实际扫描结果为准。'};}catch{value={mode,configured:true,available:false,engine:driver,reason:'已要求病毒扫描，但 ClamAV 引擎或病毒定义库尚未就绪。文件保持隔离，配置后可重试。'};}
+ capabilityCache={key,until:Date.now()+30000,value};return value;
+}
+/** All source ancestors must be usable, including originals behind generated image copies. */
+export async function assertAssetScanReady(db:Sql,asset:Payload){
+ const records=[asset];if(asset.source_asset_id){const ancestors=(await db.query("WITH RECURSIVE chain AS (SELECT id,source_asset_id,malware_scan_status,ARRAY[id] AS path FROM media_assets WHERE id=$1 UNION ALL SELECT a.id,a.source_asset_id,a.malware_scan_status,c.path||a.id FROM media_assets a JOIN chain c ON a.id=c.source_asset_id WHERE NOT a.id=ANY(c.path) AND cardinality(c.path)<50) SELECT id,source_asset_id,malware_scan_status,path FROM chain",[asset.source_asset_id])).rows;invariant(ancestors.length&& !ancestors.some(row=>row.source_asset_id&&row.path.includes(row.source_asset_id))&& !ancestors.some(row=>row.path.length>=50&&row.source_asset_id),'来源链无效或过长。','ASSET_SOURCE_INVALID',422);const ids=new Set(ancestors.map(row=>row.id));invariant(ancestors.every(row=>!row.source_asset_id||ids.has(row.source_asset_id)),'来源原件不存在。','ASSET_SOURCE_INVALID',422);records.push(...ancestors);}
+ for(const record of records){invariant(record.malware_scan_status!=='infected','文件安全扫描未通过，必须重新上传其他材料。','ASSET_INFECTED',410);if(assetScanConfigured()||!['not_configured',undefined,null].includes(record.malware_scan_status))invariant(record.malware_scan_status==='clean','文件或来源原件尚未完成病毒扫描，暂不可提供或关联。','ASSET_SCAN_PENDING',409);}
+}
+export async function assertAssetScanReviewAllowed(db:Sql,asset:Payload){await assertAssetScanReady(db,asset);}
+
+/** Called in the upload-completion transaction. No antivirus result is fabricated. */
+export async function queueAssetScan(db:Sql,assetOrId:Payload|string){
+ const id=typeof assetOrId==='string'?assetOrId:assetOrId.id,asset=(await db.query('SELECT * FROM media_assets WHERE id=$1 FOR UPDATE',[id])).rows[0];invariant(asset&&asset.status==='active'&&asset.upload_completed,'文件尚未完成上传或已经撤回。');invariant(asset.malware_scan_status!=='infected','感染文件不能重新启用。','ASSET_INFECTED',410);
+ if(!assetScanConfigured())return asset;
+ if(['pending','running','clean'].includes(asset.malware_scan_status))return asset;
+ const engine=process.env.CLAMAV_DRIVER||'clamscan';await db.query("INSERT INTO asset_scan_jobs(id,asset_id,source_hash,status,engine) VALUES($1,$2,$3,'queued',$4) ON CONFLICT(asset_id) DO UPDATE SET status='queued',source_hash=EXCLUDED.source_hash,engine=EXCLUDED.engine,consecutive_failures=0,next_attempt_at=now(),last_error=NULL,updated_at=now()",[randomUUID(),asset.id,asset.source_hash,engine]);
+ return (await db.query("UPDATE media_assets SET format_scan_status=COALESCE(format_scan_status,scan_status),scan_status='quarantined',malware_scan_status='pending',malware_scan_engine=$2,malware_scan_error=NULL WHERE id=$1 RETURNING *",[asset.id,engine])).rows[0];
+}
+type ExecuteScan=(file:string,args:string[],options:{timeout:number;windowsHide:boolean;maxBuffer:number})=>Promise<unknown>;
+/** Exit 1 is infection; operational errors and timeouts can never become clean. */
+export async function runClamAvFile(path:string,runner:ExecuteScan=execute){
+ const driver=process.env.CLAMAV_DRIVER||'clamscan';invariant(['clamscan','clamdscan'].includes(driver),'病毒扫描配置无效。');
+ const args=driver==='clamdscan'?['--no-summary','--stream',path]:[...(process.env.CLAMAV_DATABASE?['--database='+process.env.CLAMAV_DATABASE]:[]),'--no-summary','--scan-archive=yes','--alert-exceeds-max=yes','--max-filesize=20M','--max-scansize=64M','--max-files=2000','--max-recursion=12',path];
+ try{await runner(process.env.CLAMAV_BINARY||driver,args,{timeout:60000,windowsHide:true,maxBuffer:65536});return 'clean' as const;}catch(error){const fault=error as {code?:unknown;killed?:boolean;signal?:unknown};if(fault.code===1&&!fault.killed&&!fault.signal)return 'infected' as const;throw new DomainError(503,fault.killed||fault.signal?'ASSET_SCAN_TIMEOUT':'ASSET_SCAN_FAILED',fault.killed||fault.signal?'病毒扫描超时，文件继续隔离。':'病毒扫描未完成，文件继续隔离。');}
+}
+type ScanDependencies={capability?:()=>Promise<ScanCapability>;scanFile?:(path:string)=>Promise<'clean'|'infected'>};
+export async function processAssetScans(db:Database,limit=3,dependencies:ScanDependencies={}){
+ const capability=await (dependencies.capability||assetScanCapability)();let processed=0,infected=0;
+ if(!capability.configured)return {processed,infected,...capability};
+ // Enablement also queues historical assets. Existing published status is not treated as evidence.
+ await db.transaction(async tx=>{const rows=(await tx.query("SELECT * FROM media_assets WHERE status='active' AND upload_completed=true AND malware_scan_status='not_configured' ORDER BY created_at LIMIT 20 FOR UPDATE SKIP LOCKED")).rows;for(const asset of rows)await queueAssetScan(tx,asset);});
+ await db.transaction(async tx=>{const stale=(await tx.query("UPDATE asset_scan_jobs SET status='failed',consecutive_failures=consecutive_failures+1,last_error='扫描任务中断，稍后重试。',next_attempt_at=now()+interval '1 minute',updated_at=now() WHERE status='running' AND started_at<now()-interval '5 minutes' RETURNING asset_id")).rows;for(const row of stale)await tx.query("UPDATE media_assets SET malware_scan_status='failed',malware_scan_error='扫描任务中断，稍后重试。',scan_status='quarantined' WHERE id=$1 AND malware_scan_status<>'infected'",[row.asset_id]);});
+ for(let index=0;index<Math.max(1,Math.min(limit,10));index++){
+  const job=await db.transaction(async tx=>{const row=(await tx.query("SELECT j.* FROM asset_scan_jobs j JOIN media_assets a ON a.id=j.asset_id WHERE a.status='active' AND a.upload_completed=true AND (j.status='queued' OR j.status IN ('failed','disabled') AND j.consecutive_failures<3) AND j.next_attempt_at<=now() ORDER BY j.next_attempt_at,j.created_at LIMIT 1 FOR UPDATE OF j SKIP LOCKED")).rows[0];if(!row)return;await tx.query("UPDATE asset_scan_jobs SET status='running',started_at=now(),attempts=attempts+1,updated_at=now() WHERE id=$1",[row.id]);await tx.query("UPDATE media_assets SET malware_scan_status='running',scan_status='quarantined' WHERE id=$1 AND malware_scan_status<>'infected'",[row.asset_id]);return row;});if(!job)break;
+  try{
+   invariant(capability.available,capability.reason,'ASSET_SCAN_DISABLED',503);
+   const asset=(await db.query('SELECT * FROM media_assets WHERE id=$1',[job.asset_id])).rows[0];invariant(asset?.status==='active'&&asset.upload_completed&&asset.source_hash===job.source_hash,'文件状态或内容已变化。');
+   const files=[...new Set([asset.original_storage_key,asset.storage_key,asset.thumbnail_storage_key].filter(Boolean))] as string[];invariant(files.length>0,'没有可扫描的原件。');const manifest:Payload[]=[];let infectedKey:string|undefined;
+   await withPrivateMaterial('scan',async directory=>{for(let index=0;index<files.length;index++){const key=files[index],bytes=await getFile(key);invariant(bytes.length>0&&bytes.length<=maxFileSize,'扫描文件超出受控大小。');const digest=sha(bytes);if(!asset.source_asset_id&&key===(asset.original_storage_key||asset.storage_key))invariant(digest===asset.source_hash,'来源原件内容与上传记录不一致。');if(asset.source_asset_id&&key===asset.storage_key)invariant(digest===asset.source_hash,'编辑副本内容已变化。');if(asset.source_asset_id&&key===asset.original_storage_key){const original=(await db.query('SELECT source_hash FROM media_assets WHERE source_asset_id IS NULL AND (original_storage_key=$1 OR storage_key=$1) ORDER BY created_at LIMIT 1',[key])).rows[0];invariant(original&&original.source_hash===digest,'来源原件内容与原始上传记录不一致。');}const path=join(directory,`material-${index}.bin`);await writeFile(path,bytes,{mode:0o600,flag:'wx'});const result=await (dependencies.scanFile||runClamAvFile)(path);manifest.push({kind:key===asset.original_storage_key?'original':key===asset.storage_key?'display':'thumbnail',sha256:digest,byte_size:bytes.length,result});if(result==='infected'){infectedKey=key;break;}}});
+   await db.transaction(async tx=>{const current=(await tx.query('SELECT * FROM media_assets WHERE id=$1 FOR UPDATE',[asset.id])).rows[0];invariant(current?.source_hash===job.source_hash,'扫描期间文件发生变化。');
+    if(infectedKey){const affected=(await tx.query("UPDATE media_assets SET malware_scan_status='infected',malware_scan_engine=$2,malware_scanned_at=now(),malware_scan_error='检测到风险文件，已永久阻止使用。请上传其他材料。',scan_status='rejected',status='revoked' WHERE id=$1 OR original_storage_key=$3 OR storage_key=$3 OR thumbnail_storage_key=$3 RETURNING id",[asset.id,capability.engine,infectedKey])).rows;for(const row of affected)await tx.query("UPDATE asset_scan_jobs SET status='infected',finished_at=now(),last_error='检测到风险文件，已阻止使用。',updated_at=now() WHERE asset_id=$1",[row.id]);await tx.query("INSERT INTO audit_events(id,action,object_id,details) VALUES($1,'asset.scan.infected',$2,$3)",[randomUUID(),asset.id,JSON.stringify({engine:capability.engine,affected_asset_ids:affected.map(row=>row.id)})]);infected++;}
+    else if(current.status==='active'&&current.malware_scan_status!=='infected')await tx.query("UPDATE media_assets SET malware_scan_status='clean',malware_scan_engine=$2,malware_scanned_at=now(),malware_scan_error=NULL,scan_status=COALESCE(format_scan_status,'quarantined') WHERE id=$1",[asset.id,capability.engine]);
+    await tx.query("UPDATE asset_scan_jobs SET status=$2,scanned_files=$3,finished_at=now(),last_error=NULL,consecutive_failures=0,updated_at=now() WHERE id=$1",[job.id,infectedKey||current.malware_scan_status==='infected'?'infected':'clean',JSON.stringify(manifest)]);
+   });processed++;
+  }catch(error){const message=error instanceof DomainError?error.message:'病毒扫描未完成，文件继续隔离。',status=error instanceof DomainError&&error.code==='ASSET_SCAN_DISABLED'?'disabled':'failed';await db.transaction(async tx=>{await tx.query("UPDATE asset_scan_jobs SET status=$2,last_error=$3,consecutive_failures=consecutive_failures+1,next_attempt_at=now()+interval '5 minutes',updated_at=now() WHERE id=$1 AND status<>'infected'",[job.id,status,message]);await tx.query("UPDATE media_assets SET malware_scan_status=$2,malware_scan_error=$3,scan_status='quarantined' WHERE id=$1 AND status='active' AND malware_scan_status<>'infected'",[job.asset_id,status,message]);});}
+ }
+ return {processed,infected,...capability};
+}
+async function authorizedScanAsset(db:Sql,actor:Actor,id:string){const asset=(await db.query('SELECT * FROM media_assets WHERE id=$1',[id])).rows[0];invariant(asset&&asset.upload_completed,'文件不存在或不可访问。','NOT_FOUND',404);if(asset.project_id){const {projectAccess}=await import('./access');await projectAccess(db,actor,asset.project_id);}const sensitive=['identity','health','visa','insurance'].includes(asset.purpose);invariant(asset.owner_id===actor.id||actor.role==='ops'&&asset.purpose!=='finance'&&(!sensitive||actor.permissions.includes('asset.sensitive.review'))||actor.role==='finance'&&actor.permissions.includes('project.finance')&&asset.purpose==='finance','文件不存在或不可访问。','NOT_FOUND',404);return asset;}
+export async function handleAssetScanning(action:string,payload:Payload,ctx:CommandContext){if(!['asset.scan.status','asset.scan.retry'].includes(action))return undefined;const {id}=z.object({id:z.string().uuid()}).strict().parse(payload);let asset=await authorizedScanAsset(ctx.db,ctx.actor,id);if(action==='asset.scan.retry'){invariant(assetScanConfigured(),'尚未配置病毒扫描，不能将格式检查记为扫描通过。');asset=await queueAssetScan(ctx.db,asset);await ctx.db.query("INSERT INTO audit_events(id,actor_id,action,object_id,details) VALUES($1,$2,$3,$4,'{}')",[randomUUID(),ctx.actor.id,action,asset.id]);}return {id:asset.id,asset_id:asset.id,malware_scan_status:asset.malware_scan_status,scan_status:asset.scan_status,malware_scanned_at:asset.malware_scanned_at,notice:asset.malware_scan_error||(asset.malware_scan_status==='clean'?'病毒扫描已完成；材料仍按用途复核。':'文件尚未完成病毒扫描。')};}

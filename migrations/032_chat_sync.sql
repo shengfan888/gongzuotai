@@ -1,0 +1,12 @@
+ALTER TABLE chat_operations ADD COLUMN expires_at timestamptz;
+ALTER TABLE chat_operations ADD COLUMN delivery jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE chat_external_states ADD COLUMN sync_enabled boolean NOT NULL DEFAULT true;
+ALTER TABLE chat_external_states ADD COLUMN interval_seconds int NOT NULL DEFAULT 300 CHECK(interval_seconds BETWEEN 60 AND 86400);
+ALTER TABLE chat_external_states ADD COLUMN sync_status text NOT NULL DEFAULT 'pending';
+ALTER TABLE chat_external_states ADD COLUMN next_poll_at timestamptz NOT NULL DEFAULT now();
+ALTER TABLE chat_external_states ADD COLUMN last_attempt_at timestamptz;
+ALTER TABLE chat_external_states ADD COLUMN last_error text;
+ALTER TABLE chat_external_states ADD COLUMN failures int NOT NULL DEFAULT 0;
+ALTER TABLE chat_external_states ADD COLUMN sync_lease_id uuid;
+ALTER TABLE chat_external_states ADD COLUMN sync_lease_until timestamptz;
+CREATE INDEX chat_states_due ON chat_external_states(next_poll_at) WHERE sync_enabled;

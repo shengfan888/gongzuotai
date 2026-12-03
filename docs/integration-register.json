@@ -1,0 +1,127 @@
+{
+  "sms": {
+    "mode": "mock",
+    "adapter": "src/lib/auth.ts",
+    "live_config": [
+      "SMS_MODE=http",
+      "SMS_WEBHOOK_URL",
+      "SMS_WEBHOOK_TOKEN"
+    ],
+    "verified": "本地验证码生命周期，未验证真实短信",
+    "owner": "技术与短信服务负责人"
+  },
+  "payment": {
+    "mode": "manual",
+    "callback_mode": "disabled_until_configured",
+    "adapter": "src/lib/commerce-gateway.ts",
+    "live_config": [
+      "PAYMENT_GATEWAY_WEBHOOK_SECRET",
+      "PAYMENT_GATEWAY_MERCHANT_ID",
+      "PAYMENT_GATEWAY_ID",
+      "PAYMENT_GATEWAY_API_URL",
+      "PAYMENT_GATEWAY_API_SECRET"
+    ],
+    "verified": "人工账款流程、合成签名回调与本机HTTP出站下单/查询/退款契约已验证；真实商户未连接，未发生真实资金操作。",
+    "owner": "商务渠道负责人及独立财务核验人",
+    "outbound_adapter": "src/lib/commerce-provider.ts"
+  },
+  "signature": {
+    "mode": "manual",
+    "adapter": "src/lib/commerce.ts",
+    "verified": "双方文件凭据及生效条件；未连接电子签平台",
+    "owner": "合同经办人"
+  },
+  "inventory": {
+    "mode": "manual",
+    "adapter": "src/lib/commerce.ts",
+    "verified": "人工确认与共享池容量事务；没有供应商实时API",
+    "owner": "供应商执行联系人"
+  },
+  "map": {
+    "mode": "manual",
+    "adapter": "src/lib/routes.ts",
+    "verified": "OSRM原生道路查询、版本绑定及失败分支已在本机HTTP契约验证；实际路网未配置，不含实时路况与现场导航。",
+    "owner": "项目顾问",
+    "live_config": [
+      "OSRM_URL"
+    ]
+  },
+  "ai": {
+    "mode": "disabled",
+    "adapter": "src/lib/ai.ts",
+    "live_config": [
+      "AI_GATEWAY_URL",
+      "AI_API_KEY"
+    ],
+    "verified": "固定事实模板可用；组织网关接口未做真实服务验证",
+    "owner": "组织数据与技术负责人"
+  },
+  "storage": {
+    "mode": "manual",
+    "adapter": "src/lib/storage.ts",
+    "live_config": [
+      "S3_BUCKET",
+      "S3_REGION",
+      "S3_ENDPOINT"
+    ],
+    "verified": "本地私有存储；S3适配器待正式桶验证",
+    "owner": "部署负责人"
+  },
+  "publishing": {
+    "mode": "manual",
+    "adapter": "src/lib/content.ts",
+    "verified": "受控站内分享与撤回；未向社交平台自动发布",
+    "owner": "内容审核与发布人"
+  },
+  "ocr": {
+    "mode": "live",
+    "adapter": "src/lib/resources-recognition.ts",
+    "verified": "随交付固定中英文语言包；本机WASM识别合成中英标签图片，并经Poppler渲染受限PDF产出带来源页的待确认字段；图片与PDF定向验证均通过，无外部OCR调用。",
+    "owner": "供应商本人确认、资质审核员复核",
+    "limits": "只识别字段，不核验材料真伪。",
+    "execution": "local_only"
+  },
+  "speech": {
+    "mode": "manual",
+    "adapter": "src/components/speech-draft.tsx",
+    "verified": "浏览器能力检测、显式开始/停止和转写确认入口；没有实际麦克风实测。",
+    "limits": "默认要求本机中文识别；用户显式允许后可用浏览器服务，可能发送音频至浏览器服务商。",
+    "owner": "设备使用者",
+    "activation": "browser_capability_check"
+  },
+  "deployment": {
+    "mode": "manual",
+    "verified": "本地生产构建预览；真实服务器、HTTPS、S3与PostgreSQL上线待验。",
+    "owner": "目标环境部署负责人",
+    "target": "local_only"
+  },
+  "notifications": {
+    "mode": "manual",
+    "adapter": "src/lib/notifications.ts",
+    "live_config": [
+      "NOTIFICATION_GATEWAY_URL",
+      "NOTIFICATION_GATEWAY_SECRET"
+    ],
+    "verified": "订阅、绑定验证、当前授权、目标冻结、重试与签名送达回执已在本机HTTP契约验证；真实短信/邮件/微信渠道未配置。",
+    "owner": "通知渠道负责人"
+  },
+  "asset_scanning": {
+    "mode": "live",
+    "adapter": "src/lib/asset-scanning.ts",
+    "live_config": [
+      "ASSET_SCAN_MODE=clamav",
+      "CLAMAV_BINARY",
+      "CLAMAV_DRIVER",
+      "CLAMAV_DATABASE"
+    ],
+    "verified": "本机已安装并启用 ClamAV 1.5.5 与官方定义库；历史 2 个资产、2 个扫描任务均为 clean，普通合成文件实扫退出 0。EICAR 创建/扫描命令在执行前被工具策略 blocked by policy 拒绝，未执行且不得记为通过。",
+    "owner": "运行维护负责人",
+    "execution": "local_only",
+    "evidence": [
+      "artifacts/local-scanning.json",
+      ".data/clamav/installation-result.json",
+      ".data/clamav/validation/normal-scan.log",
+      ".data/clamav/validation/eicar-result.json"
+    ]
+  }
+}

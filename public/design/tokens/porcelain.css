@@ -1,0 +1,101 @@
+/* 瓷 Porcelain —— 明亮、清冷、有触感。
+ * 适用：企业后台、CRM / ERP、财务、通用 SaaS。默认亮色，支持暗色。
+ * 签名：冷白叠层配带色相的阴影；按钮和输入框看得出"能按下去"；连续曲率圆角。
+ * 改品牌色只改 --brand-h（色相 0–360）。 */
+[data-dir="porcelain"] {
+  --brand-h: 264;
+  --sh: 0.28 0.07 262;                       /* 阴影的颜色：带靛蓝，不用纯黑 */
+
+  /* 1 底与面：壳比内容面略沉，内容面接近纯白 */
+  --bg:        light-dark(oklch(0.972 0.005 258), oklch(0.165 0.012 262));
+  --bg-sunken: light-dark(oklch(0.952 0.007 258), oklch(0.135 0.012 262));
+  --surface:   light-dark(oklch(0.998 0.001 258), oklch(0.205 0.014 262));
+  --surface-2: light-dark(oklch(0.982 0.004 258), oklch(0.235 0.015 262));
+  --overlay:   light-dark(oklch(0.998 0.001 258), oklch(0.245 0.016 262));
+
+  /* 2 字与线：线和填充都用带透明度的墨色，放在任何底上都成立 */
+  --text:   light-dark(oklch(0.215 0.022 262), oklch(0.965 0.004 262));
+  --text-2: light-dark(oklch(0.455 0.02 262),  oklch(0.74 0.012 262));
+  --text-3: light-dark(oklch(0.54 0.016 262),  oklch(0.62 0.014 262));
+  --line:   light-dark(oklch(0.215 0.022 262 / .09),  oklch(1 0 0 / .08));
+  --line-2: light-dark(oklch(0.215 0.022 262 / .15),  oklch(1 0 0 / .14));
+  --fill:   light-dark(oklch(0.215 0.03 262 / .035),  oklch(1 0 0 / .04));
+  --fill-2: light-dark(oklch(0.215 0.03 262 / .065),  oklch(1 0 0 / .07));
+  --fill-3: light-dark(oklch(0.215 0.03 262 / .11),   oklch(1 0 0 / .12));
+
+  /* 3 强调与语义：一个高饱和主色，只出现在主操作、选中、焦点 */
+  --brand:      light-dark(oklch(0.56 0.235 var(--brand-h)), oklch(0.72 0.16 var(--brand-h)));
+  --brand-fg:   light-dark(oklch(0.99 0 0),                  oklch(0.17 0.04 var(--brand-h)));
+  --brand-text: light-dark(oklch(0.49 0.22 var(--brand-h)),  oklch(0.79 0.13 var(--brand-h)));
+  --ok: oklch(0.66 0.17 152); --warn: oklch(0.78 0.16 75); --danger: oklch(0.58 0.22 22); --info: oklch(0.65 0.15 235);
+  --focus: var(--brand);
+  --on: var(--brand); --on-fg: var(--brand-fg);                 /* 勾选、开关、进度等"选中态"的颜色 */
+  --inverse:    light-dark(oklch(0.25 0.022 262), oklch(0.94 0.005 262));
+  --inverse-fg: light-dark(oklch(0.97 0.003 262), oklch(0.2 0.02 262));
+
+  /* 4 图表：6 个分类色，明度接近，第一个是主色 */
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.74 0.12 195);
+  --chart-3: oklch(0.8 0.15 80);
+  --chart-4: oklch(0.68 0.19 12);
+  --chart-5: oklch(0.64 0.18 300);
+  --chart-6: oklch(0.74 0.16 150);
+
+  /* 5 形 */
+  --r-xs: 4px; --r-s: 6px; --r-m: 8px; --r-l: 12px; --r-xl: 16px; --r-ctl: 8px;
+
+  /* 6 字 */
+  --font-ui: "Onest", var(--cjk-sans);
+  --font-display: "Onest", var(--cjk-sans);
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, var(--cjk-sans);
+  --display-weight: 600; --display-tracking: -0.035em;
+  --heading-weight: 600; --heading-tracking: -0.015em;
+
+  /* 7 层级：发丝环 + 贴地影 + 环境影。暗色下改用顶部受光边，阴影退后 */
+  --hairline: light-dark(oklch(var(--sh) / .09), oklch(1 0 0 / .09));
+  --edge: light-dark(oklch(1 0 0 / 0),       oklch(1 0 0 / .06));
+  --sh-1: light-dark(oklch(var(--sh) / .06), oklch(0 0 0 / .35));
+  --sh-2: light-dark(oklch(var(--sh) / .1),  oklch(0 0 0 / .45));
+  --sh-3: light-dark(oklch(var(--sh) / .18), oklch(0 0 0 / .6));
+  --shadow-1: 0 0 0 1px var(--hairline), inset 0 1px 0 var(--edge), 0 1px 1px -.5px var(--sh-1), 0 3px 6px -2px var(--sh-1);
+  --shadow-2: 0 0 0 1px var(--hairline), inset 0 1px 0 var(--edge), 0 2px 4px -1px var(--sh-1), 0 8px 16px -4px var(--sh-2), 0 20px 40px -12px var(--sh-2);
+  --shadow-3: 0 0 0 1px var(--hairline), inset 0 1px 0 var(--edge), 0 4px 8px -2px var(--sh-1), 0 16px 32px -8px var(--sh-2), 0 48px 96px -24px var(--sh-3);
+
+  /* 8 控件材质 */
+  --ctl-bg:       light-dark(oklch(0.998 0.001 258), oklch(0.265 0.016 262));
+  --ctl-bg-hover: light-dark(oklch(0.976 0.005 258), oklch(0.3 0.017 262));
+  --ctl-shadow: 0 0 0 1px light-dark(oklch(var(--sh) / .13), oklch(0 0 0 / .55)), 0 1px 2px var(--sh-1),
+                inset 0 1px 0 light-dark(oklch(1 0 0 / 0), oklch(1 0 0 / .08)), inset 0 -1px 0 light-dark(oklch(var(--sh) / .05), oklch(0 0 0 / 0));
+  --ctl-shadow-active: 0 0 0 1px light-dark(oklch(var(--sh) / .17), oklch(0 0 0 / .55)), inset 0 1px 2px light-dark(oklch(var(--sh) / .12), oklch(0 0 0 / .4));
+  --primary-bg: var(--brand); --primary-fg: var(--brand-fg);
+  --solid-hover-l: .035;
+  --solid-sheen: linear-gradient(to bottom, oklch(1 0 0 / .18), oklch(1 0 0 / 0) 72%);
+  --input-bg: light-dark(oklch(0.998 0.001 258), oklch(0.18 0.013 262));
+  --input-shadow:       0 0 0 1px light-dark(oklch(var(--sh) / .15), oklch(1 0 0 / .12)), inset 0 1px 2px light-dark(oklch(var(--sh) / .06), oklch(0 0 0 / .4));
+  --input-shadow-hover: 0 0 0 1px light-dark(oklch(var(--sh) / .27), oklch(1 0 0 / .2)),  inset 0 1px 2px light-dark(oklch(var(--sh) / .06), oklch(0 0 0 / .4));
+  --input-shadow-focus: 0 0 0 1px var(--brand), 0 0 0 4px color-mix(in oklch, var(--brand) 18%, transparent), inset 0 1px 2px light-dark(oklch(var(--sh) / .06), oklch(0 0 0 / .4));
+  --press: translateY(1px);
+
+  /* 9 壳与环境 */
+  --shell-bg: var(--bg); --sheet-inset: 8px;
+  --chrome-bg: color-mix(in oklch, var(--surface) 80%, transparent); --chrome-filter: blur(14px) saturate(160%);
+  --scrim: light-dark(oklch(0.3 0.05 262 / .28), oklch(0 0 0 / .55)); --scrim-filter: blur(3px);
+  --ambient: none;
+
+  /* 10 动效性格 —— 克制：像瓷器被轻轻放在桌上，稳，不弹 */
+  --m-shift: 8px; --m-scale: 1; --m-filter: none; --m-clip: inset(-40px); --m-fade: 0;
+  --m-curve: var(--ease-out); --m-time: .9; --m-gap: 40ms; --m-pause: 0ms;
+}
+
+/* 签名：实心按钮的受光与落影。色调取自 --_tone，主按钮和危险按钮共用 */
+[data-dir="porcelain"] :is(.btn-primary, .btn-danger) {
+  --_shadow: inset 0 1px 0 oklch(1 0 0 / .24), inset 0 -1px 0 oklch(0 0 0 / .1),
+             0 0 0 1px oklch(from var(--_tone) calc(l - .09) c h),
+             0 1px 2px oklch(var(--sh) / .3), 0 4px 8px -2px oklch(from var(--_tone) l c h / .35);
+  --_shadow-active: inset 0 1px 3px oklch(0 0 0 / .28), 0 0 0 1px oklch(from var(--_tone) calc(l - .12) c h);
+}
+
+/* 签名：连续曲率圆角（不支持的浏览器保持普通圆角） */
+@supports (corner-shape: squircle) {
+  [data-dir="porcelain"] { --corner: squircle; --corner-ctl: squircle; --r-s: 8px; --r-m: 10px; --r-ctl: 11px; --r-l: 17px; --r-xl: 24px; }
+}

@@ -1,0 +1,106 @@
+/* 宣 Xuan —— 留白、墨色、朱砂一点。
+ * 适用：内容阅读、知识库、文化与品牌官网、茶饮文旅与国潮电商；也适合想要"安静"的后台。默认亮色，支持暗色（墨夜）。
+ * 签名：偏青的宣纸白配松烟墨；标题用宋体，界面用黑体；方角、细线、不用阴影；朱砂只出现在印章大小的地方；
+ *       图表用传统矿物色（朱砂、石青、石绿、藤黄、赭石、黛）；行距比别的方向更松。
+ * 纪律：朱砂一屏不超过三处；宋体只给标题、数字和长文，按钮、表格、表单一律黑体。 */
+[data-dir="xuan"] {
+  /* 1 底与面：宣纸不是暖黄的奶油色，是带一点青灰的米白 */
+  --bg:        light-dark(oklch(0.962 0.008 100), oklch(0.185 0.008 250));
+  --bg-sunken: light-dark(oklch(0.936 0.01 100),  oklch(0.155 0.008 250));
+  --surface:   light-dark(oklch(0.983 0.006 100), oklch(0.218 0.009 250));
+  --surface-2: light-dark(oklch(0.948 0.009 100), oklch(0.25 0.01 250));
+  --overlay:   light-dark(oklch(0.987 0.005 100), oklch(0.24 0.01 250));
+
+  /* 2 字与线：墨是偏蓝的黑（松烟），不是纯黑 */
+  --text:   light-dark(oklch(0.23 0.012 255), oklch(0.93 0.012 95));
+  --text-2: light-dark(oklch(0.43 0.012 255), oklch(0.76 0.012 95));
+  --text-3: light-dark(oklch(0.52 0.012 255), oklch(0.63 0.012 95));
+  --line:   light-dark(oklch(0.23 0.012 255 / .13), oklch(0.93 0.012 95 / .12));
+  --line-2: light-dark(oklch(0.23 0.012 255 / .28), oklch(0.93 0.012 95 / .26));
+  --fill:   light-dark(oklch(0.23 0.012 255 / .04), oklch(0.93 0.012 95 / .05));
+  --fill-2: light-dark(oklch(0.23 0.012 255 / .07), oklch(0.93 0.012 95 / .08));
+  --fill-3: light-dark(oklch(0.23 0.012 255 / .12), oklch(0.93 0.012 95 / .14));
+
+  /* 3 强调与语义：朱砂是印章；"选中"用墨 */
+  --brand:      light-dark(oklch(0.55 0.19 32),   oklch(0.68 0.17 35));
+  --brand-fg:   light-dark(oklch(0.98 0.006 95),  oklch(0.18 0.03 35));
+  --brand-text: light-dark(oklch(0.5 0.18 32),    oklch(0.76 0.14 38));
+  --ok: oklch(0.62 0.1 165); --warn: oklch(0.78 0.13 88); --danger: oklch(0.5 0.19 15); --info: oklch(0.52 0.1 245);
+  --focus: var(--brand);
+  --on: var(--text); --on-fg: var(--bg);
+  --inverse: var(--text); --inverse-fg: var(--bg);
+
+  /* 4 图表：墨线为主，其余取自传统矿物色 */
+  --chart-1: light-dark(oklch(0.3 0.02 255), oklch(0.86 0.012 95));   /* 黛 */
+  --chart-2: oklch(0.58 0.18 32);     /* 朱砂 */
+  --chart-3: oklch(0.52 0.1 245);     /* 石青 */
+  --chart-4: oklch(0.63 0.1 165);     /* 石绿 */
+  --chart-5: oklch(0.79 0.13 88);     /* 藤黄 */
+  --chart-6: oklch(0.56 0.08 55);     /* 赭石 */
+
+  /* 5 形：方正，只留一点点圆 */
+  --r-xs: 1px; --r-s: 2px; --r-m: 3px; --r-l: 4px; --r-xl: 6px; --r-ctl: 3px; --r-full: 2px;
+  --r-composer: 6px; --r-bulk: 4px; --r-bubble: 6px 6px 1px 6px;
+
+  /* 6 字：标题宋体（Source Serif 4 配思源宋体），界面黑体；宋体大字要略松一点，不能压字距 */
+  --font-ui: "Geist", var(--cjk-sans);
+  --font-display: "Source Serif 4", var(--cjk-serif);
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, var(--cjk-sans);
+  --display-weight: 600; --display-tracking: .01em; --display-lh: 1.2;
+  --heading-weight: 600; --heading-tracking: .02em;
+  --stat-weight: 500; --stat-tracking: 0em;
+  --lh-normal: 1.7; --icon-stroke: 1.4;
+
+  /* 7 层级：面只有一圈细线；浮层加一点淡墨色的影子 */
+  --shadow-1: 0 0 0 1px var(--line);
+  --shadow-2: 0 0 0 1px var(--line-2), 0 10px 28px -10px light-dark(oklch(0.23 0.03 255 / .18), oklch(0 0 0 / .5));
+  --shadow-3: 0 0 0 1px var(--line-2), 0 24px 60px -18px light-dark(oklch(0.23 0.03 255 / .26), oklch(0 0 0 / .6));
+
+  /* 8 控件材质：细线框；主按钮是一块墨 */
+  --ctl-bg: transparent; --ctl-bg-hover: var(--fill-2);
+  --ctl-shadow: inset 0 0 0 1px var(--line-2); --ctl-shadow-active: inset 0 0 0 1px var(--text);
+  --primary-bg: var(--text); --primary-fg: var(--bg);
+  --solid-hover-l: .06; --solid-sheen: none;
+  --input-bg: var(--surface);
+  --input-shadow:       inset 0 0 0 1px var(--line-2);
+  --input-shadow-hover: inset 0 0 0 1px var(--text-3);
+  --input-shadow-focus: inset 0 0 0 1px var(--text), 0 0 0 3px color-mix(in oklch, var(--brand) 22%, transparent);
+  --press: translateY(1px);
+
+  /* 9 壳与环境：内容面贴边；页面底上有一层极淡的纸纹 */
+  --shell-bg: var(--bg); --sheet-inset: 0px; --sheet-radius: 0px;
+  --chrome-bg: color-mix(in oklch, var(--surface) 90%, transparent); --chrome-filter: blur(8px);
+  --scrim: light-dark(oklch(0.23 0.012 255 / .32), oklch(0 0 0 / .55)); --scrim-filter: none;
+  --ambient: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.5' intercept='.25'/%3E%3CfeFuncG type='linear' slope='.5' intercept='.25'/%3E%3CfeFuncB type='linear' slope='.5' intercept='.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* 组件级微调 */
+  --nav-on-bg: transparent; --nav-on-shadow: none;
+  --seg-bg: transparent; --seg-shadow: inset 0 0 0 1px var(--line-2);
+  --seg-on-bg: var(--text); --seg-on-fg: var(--bg); --seg-on-shadow: none;
+  --tab-on: var(--brand); --tab-bar: 2px; --tab-bar-radius: 0;
+  --pager-on-bg: var(--text); --pager-on-fg: var(--bg);
+  --table-head-bg: transparent;
+  --on-shadow: none; --tip-shadow: none;
+  --switch-shadow: inset 0 0 0 1px var(--line-2);
+  --price-on-shadow: 0 0 0 1px var(--text);
+
+  /* 10 动效性格 —— 洇：像墨落在宣纸上，慢慢晕开，三个一组、组间停顿 */
+  --m-shift: 4px; --m-scale: 1; --m-filter: blur(6px); --m-clip: inset(-40px); --m-fade: 0;
+  --m-curve: cubic-bezier(.45, 0, .25, 1); --m-time: 1.8; --m-gap: 120ms; --m-pause: 240ms;
+}
+
+/* 纸纹平铺，用柔光混进底色里（亮暗都成立），并且跟着内容滚动 */
+[data-dir="xuan"] body { background-repeat: repeat; background-size: 240px; background-blend-mode: soft-light; background-attachment: scroll; }
+
+/* 签名：主按钮悬停时向纸色靠拢（墨变淡），不是变亮 */
+[data-dir="xuan"] .btn-primary { --_bg-hover: color-mix(in oklch, var(--_tone) 86%, var(--bg)); }
+/* 签名：表格和指标条顶上压一条墨线，像题头 */
+[data-dir="xuan"] .table-wrap, [data-dir="xuan"] .stats { box-shadow: inset 0 1px 0 var(--text), 0 0 0 1px var(--line); }
+/* 签名：当前导航项左边一枚朱砂小方印；强调徽标是一枚印章 */
+[data-dir="xuan"] .nav-item:is([aria-current="page"], .is-active)::before { content: ""; position: absolute; left: -4px; top: 50%; width: 4px; height: 4px; translate: 0 -50%; background: var(--brand); }
+[data-dir="xuan"] :is(.badge-accent, .pill > b, .count-accent) { background: var(--brand); color: var(--brand-fg); }
+/* 签名：选中的行用淡墨，不用朱砂 */
+[data-dir="xuan"] .table tbody tr[aria-selected="true"] td { background: var(--fill-2); }
+/* 签名：长文和数字用宋体 */
+[data-dir="xuan"] .prose { font-family: var(--font-display); font-size: 1.06em; line-height: 1.9; }
+[data-dir="xuan"] .bubble { font-family: var(--font-display); }

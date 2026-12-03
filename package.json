@@ -1,0 +1,49 @@
+{
+  "name": "shengfan-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "worker": "tsx scripts/worker.ts",
+    "operator:grant": "tsx scripts/grant-operator.ts",
+    "backup": "tsx scripts/backup.ts",
+    "restore": "tsx scripts/restore.ts",
+    "preview": "tsx scripts/preview.ts",
+    "preview:stable": "node scripts/start-stable-preview.mjs",
+    "preview:review": "node scripts/start-stable-preview.mjs --review",
+    "acceptance": "tsx scripts/acceptance.ts",
+    "db:provision-runtime": "tsx scripts/provision-runtime.ts",
+    "wecom:check": "tsx scripts/wecom-check.ts",
+    "wecom:archive": "tsx scripts/wecom-archive.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1179.0",
+    "@electric-sql/pglite": "0.6.1",
+    "@next/env": "16.4.6",
+    "decimal.js": "10.6.0",
+    "fflate": "0.8.3",
+    "lucide-react": "1.82.0",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "playwright": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.5",
+    "tesseract.js": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

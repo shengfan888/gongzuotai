@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createDatabase} from '../src/lib/db';
+import {seedDemo} from '../src/lib/seed';
+import {seedResources} from '../src/lib/resources';
+import {uploadAsset} from '../src/lib/uploads';
+import {executeCommand} from '../src/lib/dispatch';
+import {supplierPdfCapability,renderSupplierPdf} from '../src/lib/resources-pdf';
+import {processSupplierRecognition} from '../src/lib/resources-recognition';
+import {withPrivateMaterial} from '../src/lib/private-materials';
+import {type Actor,DomainError} from '../src/lib/contracts';
+
+function syntheticPdf(pages=1){const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];const kids:string[]=[];for(let page=0;page<pages;page++){const number=objects.length+1;kids.push(`${number} 0 R`);objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1000 800] /Resources << /Font << /F1 3 0 R >> >> /Contents ${number+1} 0 R >>`);const content='BT /F1 26 Tf 40 700 Td (Company Name: SHENGFAN SYNTHETIC COMPANY) Tj 0 -80 Td (Registration Number: 91310000DEMO123456) Tj 0 -80 Td (Registered Address: BEIJING DEMO STREET) Tj 0 -120 Td (SYNTHETIC MATERIAL ONLY) Tj ET';objects.push(`<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`);}objects[1]=`<< /Type /Pages /Count ${pages} /Kids [${kids.join(' ')}] >>`;let output='%PDF-1.4\n';const offsets=[0];for(const [index,object]of objects.entries()){offsets.push(Buffer.byteLength(output));output+=`${index+1} 0 obj\n${object}\nendobj\n`;}const position=Buffer.byteLength(output);output+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`+offsets.slice(1).map(offset=>`${String(offset).padStart(10,'0')} 00000 n \n`).join('')+`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${position}\n%%EOF`;return Buffer.from(output);}
+
+test('local PDF recognition enforces review/page limits and yields unconfirmed source-bound suggestions',async context=>{
+ const pdf=await supplierPdfCapability();if(!pdf.available){context.skip('Local Poppler unavailable; configure PDFINFO_BINARY and PDFTOPPM_BINARY for this integration check.');return;}
+ const previous={ASSET_SCAN_MODE:process.env.ASSET_SCAN_MODE,DATA_DIR:process.env.DATA_DIR,OCR_MODE:process.env.OCR_MODE,OCR_LANGUAGES:process.env.OCR_LANGUAGES};process.env.ASSET_SCAN_MODE='disabled';process.env.OCR_MODE='wasm';process.env.OCR_LANGUAGES='eng';
+ try{await withPrivateMaterial('ocr',async directory=>{process.env.DATA_DIR=directory;const db=await createDatabase({memory:true});try{await seedDemo(db);await seedResources(db);const supplier=(await db.query("SELECT id,name,role,org_id,permissions,is_demo FROM users WHERE role='supplier' LIMIT 1")).rows[0] as Actor,operator=(await db.query("SELECT id,name,role,org_id,permissions,is_demo FROM users WHERE role='ops' LIMIT 1")).rows[0] as Actor;operator.permissions.push('asset.sensitive.review');
+  const form=new FormData();form.set('file',new File([new Uint8Array(syntheticPdf())],'synthetic-business-registration.pdf',{type:'application/pdf'}));form.set('purpose','identity');form.set('visibility','private');form.set('rights_confirmed','true');const asset=await uploadAsset(db,supplier,form);assert.equal(asset.scan_status,'quarantined');
+  const run=(actor:Actor,action:string,payload:Record<string,unknown>)=>executeCommand(db,actor,{action,payload},randomUUID());await assert.rejects(run(supplier,'supplier.recognition.request',{supplier_id:supplier.org_id,asset_id:asset.id}),/复核/);
+  await run(operator,'asset.review',{id:asset.id,decision:'approved',note:'已核对本合成测试文件的内容、用途与使用授权。'});const job=await run(supplier,'supplier.recognition.request',{supplier_id:supplier.org_id,asset_id:asset.id});assert.equal(job.status,'queued');await processSupplierRecognition(db,1);const result=(await db.query('SELECT status,candidates,last_error FROM supplier_recognition_jobs WHERE id=$1',[job.id])).rows[0];assert.equal(result.status,'needs_confirmation',JSON.stringify(result));assert.equal(result.candidates.length,3);assert.ok(result.candidates.every((field:Record<string,unknown>)=>field.confirmation_state==='unconfirmed'&&field.source_page===1));assert.match(result.candidates.find((field:Record<string,unknown>)=>field.field==='legal_name').value,/SYNTHETIC/);
+  await assert.rejects(renderSupplierPdf(syntheticPdf(4)),error=>error instanceof DomainError&&error.code==='OCR_PDF_PAGES');await run(supplier,'asset.revoke',{id:asset.id});await assert.rejects(run(supplier,'supplier.recognition.confirm',{id:job.id,expected_revision:(await db.query('SELECT revision FROM supplier_recognition_jobs WHERE id=$1',[job.id])).rows[0].revision,expected_application_revision:1,fields:[{field:'legal_name',value:'SHENGFAN SYNTHETIC COMPANY',confirmed:true}]}),/文件/);
+ }finally{await db.close()}});}finally{for(const [key,value]of Object.entries(previous))if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});

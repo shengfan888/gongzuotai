@@ -1,0 +1,26 @@
+CREATE TABLE project_progress_shares (
+ id uuid PRIMARY KEY,
+ project_id uuid NOT NULL REFERENCES projects(id),
+ token_hash text NOT NULL UNIQUE,
+ token_version integer NOT NULL DEFAULT 1 CHECK(token_version>0),
+ title text NOT NULL,
+ customer_note text NOT NULL DEFAULT '',
+ customer_tasks jsonb NOT NULL DEFAULT '[]',
+ include_financial boolean NOT NULL DEFAULT false,
+ asset_ids uuid[] NOT NULL DEFAULT '{}',
+ passcode_hash text,
+ expires_at timestamptz NOT NULL,
+ status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','revoked')),
+ created_by uuid NOT NULL REFERENCES users(id),
+ created_role text NOT NULL CHECK(created_role IN ('ops','client')),
+ created_org_id uuid REFERENCES organizations(id),
+ created_at timestamptz NOT NULL DEFAULT now(),
+ updated_at timestamptz NOT NULL DEFAULT now(),
+ revision integer NOT NULL DEFAULT 1,
+ failed_attempts integer NOT NULL DEFAULT 0,
+ failed_window_at timestamptz,
+ blocked_until timestamptz,
+ CHECK(jsonb_typeof(customer_tasks)='array'),
+ CHECK(NOT include_financial OR passcode_hash IS NOT NULL)
+);
+CREATE INDEX project_progress_shares_project_idx ON project_progress_shares(project_id,status,created_at DESC);

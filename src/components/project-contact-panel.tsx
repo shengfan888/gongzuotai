@@ -1,0 +1,12 @@
+'use client';
+import {useEffect,useState,type FormEvent} from 'react';
+import {type Item,type Command,Panel,Notice} from './ui';
+
+export function ProjectContactPanel({project,user,command,refresh}:{project:Item;user:Item;command:Command;refresh:()=>Promise<void>}){
+ const [data,setData]=useState<Item|null>(null),[phone,setPhone]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[saved,setSaved]=useState(false);
+ const [opened,setOpened]=useState(false);
+ useEffect(()=>{setOpened(false);setData(null);setPhone('');setError('');setSaved(false)},[project.id,user.id,user.role,user.org_id]);
+ async function load(){setBusy(true);setError('');try{const response=await fetch(`/api/v1/projects/${project.id}/contact`,{cache:'no-store'}),body=await response.json();if(!response.ok)throw Error(body.error?.message||'暂时无法读取联系信息。');setData(body.data);setPhone(body.data.contact?.phone||'');setOpened(true)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ async function save(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setError('');setSaved(false);try{await command('project.contact.save',{project_id:project.id,expected_revision:data?.contact?.revision||0,contact:{phone}});await load();await refresh();setSaved(true)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ return <Panel title="客户联系方式"><p>提交需求、确认需求及进入方案阶段前，需要保存本次服务的联系手机号。此处更正不会修改账号登录绑定。</p>{error&&<Notice tone="danger">{error}</Notice>}{saved&&<Notice tone="ok">联系信息已保存。</Notice>}{!opened?<button className="btn" onClick={load} disabled={busy}>{busy?'读取中…':'查看或补充联系手机号'}</button>:<>{data?.required&&<Notice tone="warn">当前项目缺少联系手机号，请先补充再推进。</Notice>}{data?.can_update?<form className="sf-form" onSubmit={save}><label className="field"><span className="label">联系手机号 <span className="sf-required">*</span></span><input className="input" type="tel" autoComplete="off" required value={phone} onChange={e=>setPhone(e.target.value)}/><span className="hint">境外号码包含 +国家区号；号码不保存在浏览器草稿中。</span></label><div className="sf-actions"><button className="btn btn-primary" disabled={busy}>{busy?'保存中…':'保存联系手机号'}</button><button className="btn" type="button" onClick={()=>{setOpened(false);setPhone('');setData(null)}}>收起联系信息</button></div></form>:<p>联系手机号：{data?.contact?.phone||'尚未提供'}（当前身份只读）</p>}{data?.contact&&<p className="sf-muted">{data.contact.verification_status==='account_verified'?'来源为账号已验证号码；不代表本次已回拨确认。':'此号码用于服务联系，尚未另行验证归属。'}</p>}</>}</Panel>;
+}

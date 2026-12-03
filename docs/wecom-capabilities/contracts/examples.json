@@ -1,0 +1,3702 @@
+{
+  "all_data": "synthetic; no actual credentials or business receipts",
+  "examples": [
+    {
+      "id": "wecom.calendar.calendars.create.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.calendars.create",
+        "input": {
+          "title": "合成项目安排",
+          "subscriber_userids": [
+            "member_demo"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.calendars.create.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.calendars.create",
+      "value": {
+        "calendar_id": "calendar_demo",
+        "title": "合成项目安排",
+        "revision": 1,
+        "outcome": "complete",
+        "partial_failures": []
+      }
+    },
+    {
+      "id": "wecom.calendar.calendars.create.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.calendars.create",
+        "input": {
+          "title": "合成项目安排",
+          "subscriber_userids": [
+            "member_demo"
+          ],
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.list.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.list",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.list.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.list",
+      "value": {
+        "items": [
+          {
+            "schedule_id": "schedule_demo",
+            "calendar_id": "calendar_demo",
+            "title": "合成领队说明会",
+            "description": "合成资料",
+            "start_at": "2026-11-28T10:00:00+08:00",
+            "end_at": "2026-11-28T11:00:00+08:00",
+            "revision": 1,
+            "status": "active",
+            "attendees": [
+              {
+                "userid": "member_demo",
+                "response": "pending"
+              }
+            ],
+            "outcome": "complete",
+            "partial_failures": []
+          }
+        ],
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.list.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.list",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "limit": 10,
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.get",
+        "input": {
+          "schedule_ids": [
+            "schedule_demo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.get",
+      "value": {
+        "items": [
+          {
+            "schedule_id": "schedule_demo",
+            "calendar_id": "calendar_demo",
+            "title": "合成领队说明会",
+            "description": "合成资料",
+            "start_at": "2026-11-28T10:00:00+08:00",
+            "end_at": "2026-11-28T11:00:00+08:00",
+            "revision": 1,
+            "status": "active",
+            "attendees": [
+              {
+                "userid": "member_demo",
+                "response": "pending"
+              }
+            ],
+            "outcome": "complete",
+            "partial_failures": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.get",
+        "input": {
+          "schedule_ids": [
+            "schedule_demo"
+          ],
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.create.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.create.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.create",
+      "value": {
+        "schedule_id": "schedule_demo",
+        "calendar_id": "calendar_demo",
+        "title": "合成领队说明会",
+        "description": "合成资料",
+        "start_at": "2026-11-28T10:00:00+08:00",
+        "end_at": "2026-11-28T11:00:00+08:00",
+        "revision": 1,
+        "status": "active",
+        "attendees": [
+          {
+            "userid": "member_demo",
+            "response": "pending"
+          }
+        ],
+        "outcome": "complete",
+        "partial_failures": []
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.create.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ],
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.update.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.update",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1,
+          "patch": {
+            "title": "合成变更标题"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.update.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.update",
+      "value": {
+        "schedule_id": "schedule_demo",
+        "calendar_id": "calendar_demo",
+        "title": "合成变更标题",
+        "description": "合成资料",
+        "start_at": "2026-11-28T10:00:00+08:00",
+        "end_at": "2026-11-28T11:00:00+08:00",
+        "revision": 2,
+        "status": "active",
+        "attendees": [
+          {
+            "userid": "member_demo",
+            "response": "pending"
+          }
+        ],
+        "outcome": "complete",
+        "partial_failures": []
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.update.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.update",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1,
+          "patch": {
+            "title": "合成变更标题"
+          },
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.cancel",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.cancel",
+      "value": {
+        "schedule_id": "schedule_demo",
+        "calendar_id": "calendar_demo",
+        "title": "合成领队说明会",
+        "description": "合成资料",
+        "start_at": "2026-11-28T10:00:00+08:00",
+        "end_at": "2026-11-28T11:00:00+08:00",
+        "revision": 2,
+        "status": "cancelled",
+        "attendees": [
+          {
+            "userid": "member_demo",
+            "response": "pending"
+          }
+        ],
+        "outcome": "complete",
+        "partial_failures": []
+      }
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.cancel",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1,
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.archive.status.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.status.get",
+        "input": {}
+      }
+    },
+    {
+      "id": "wecom.archive.status.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.status.get",
+      "value": {
+        "stream_ref": "stream_demo",
+        "seq": "18446744073709551615",
+        "state": "encrypted_only",
+        "last_success_at": "2026-11-28T10:00:00+08:00",
+        "coverage": "partial"
+      }
+    },
+    {
+      "id": "wecom.archive.status.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.status.get",
+        "input": {
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.members.list.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.members.list",
+        "input": {
+          "edition": "service"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.members.list.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.members.list",
+      "value": {
+        "member_ids": [
+          "member_demo"
+        ],
+        "observed_at": "2026-11-28T10:00:00+08:00"
+      }
+    },
+    {
+      "id": "wecom.archive.members.list.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.members.list",
+        "input": {
+          "edition": "service",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.messages.search.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.messages.search",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "query": "合成"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.messages.search.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.messages.search",
+      "value": {
+        "items": [
+          {
+            "message_ref": "archive_message_demo",
+            "conversation_ref": "archive_conversation_demo",
+            "source_ref": "source_demo",
+            "occurred_at": "2026-11-28T10:00:00+08:00",
+            "kind": "text",
+            "content_state": "available",
+            "body": "合成需求：三人出行。",
+            "media_refs": []
+          }
+        ],
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    {
+      "id": "wecom.archive.messages.search.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.messages.search",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "query": "合成",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.messages.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.messages.get",
+        "input": {
+          "message_ref": "archive_message_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.messages.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.messages.get",
+      "value": {
+        "message_ref": "archive_message_demo",
+        "conversation_ref": "archive_conversation_demo",
+        "source_ref": "source_demo",
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "kind": "text",
+        "content_state": "available",
+        "body": "合成需求：三人出行。",
+        "media_refs": []
+      }
+    },
+    {
+      "id": "wecom.archive.messages.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.messages.get",
+        "input": {
+          "message_ref": "archive_message_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.media.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.media.get",
+        "input": {
+          "media_ref": "media_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.media.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.media.get",
+      "value": {
+        "media_ref": "media_demo",
+        "state": "available",
+        "mime_type": "image/png",
+        "bytes": 1200,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": "wecom.archive.media.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.media.get",
+        "input": {
+          "media_ref": "media_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.sync.request.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.sync.request",
+        "input": {
+          "max_batches": 1
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.archive.sync.request.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.archive.sync.request",
+      "value": {
+        "job_ref": "job_demo",
+        "stored": 1,
+        "has_more": false,
+        "content_state": "encrypted_only"
+      }
+    },
+    {
+      "id": "wecom.archive.sync.request.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.sync.request",
+        "input": {
+          "max_batches": 1,
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.accounts.list",
+        "input": {
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.accounts.list",
+      "value": {
+        "items": [
+          {
+            "open_kfid": "kf_demo",
+            "name": "合成测试客服"
+          }
+        ],
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    {
+      "id": "wecom.customer_service.accounts.list.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.accounts.list",
+        "input": {
+          "limit": 10,
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.conversations.get",
+        "input": {
+          "conversation_id": "conversation_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.conversations.get",
+      "value": {
+        "conversation_id": "conversation_demo",
+        "open_kfid": "kf_demo",
+        "peer_ref": "peer_demo",
+        "state": "agent",
+        "servicer_userid": null,
+        "revision": 1,
+        "reply_budget": {
+          "remaining": 5,
+          "valid_until": "2026-11-30T10:00:00+08:00",
+          "confidence": "verified"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.conversations.get",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.list.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.list",
+        "input": {
+          "conversation_id": "conversation_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.list.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.messages.list",
+      "value": {
+        "items": [
+          {
+            "message_ref": "message_demo",
+            "conversation_id": "conversation_demo",
+            "provider_message_id": "synthetic_message",
+            "origin": "customer",
+            "kind": "text",
+            "body": "合成咨询",
+            "occurred_at": "2026-11-28T10:00:00+08:00",
+            "media_refs": [],
+            "delivery_state": "not_applicable"
+          }
+        ],
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.list.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.list",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.get",
+        "input": {
+          "message_ref": "message_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.messages.get",
+      "value": {
+        "message_ref": "message_demo",
+        "conversation_id": "conversation_demo",
+        "provider_message_id": "synthetic_message",
+        "origin": "customer",
+        "kind": "text",
+        "body": "合成咨询",
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "media_refs": [],
+        "delivery_state": "not_applicable"
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.get",
+        "input": {
+          "message_ref": "message_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.send.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "合成回复，请补充日期。"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.send.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.messages.send",
+      "value": {
+        "message_ref": "message_out_demo",
+        "provider_message_id": "synthetic_provider_message",
+        "recipient_ref": "peer_demo",
+        "accepted_at": "2026-11-28T10:00:00+08:00"
+      }
+    },
+    {
+      "id": "wecom.customer_service.messages.send.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "合成回复，请补充日期。"
+          },
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.conversations.assign",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "servicer_userid": "member_demo"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.conversations.assign",
+      "value": {
+        "conversation_id": "conversation_demo",
+        "open_kfid": "kf_demo",
+        "peer_ref": "peer_demo",
+        "state": "human",
+        "servicer_userid": "member_demo",
+        "revision": 2,
+        "reply_budget": {
+          "remaining": 5,
+          "valid_until": "2026-11-30T10:00:00+08:00",
+          "confidence": "verified"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.conversations.assign",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "servicer_userid": "member_demo",
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.events.reply.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.events.reply",
+        "input": {
+          "event_code_ref": "event_code_demo",
+          "message": {
+            "kind": "text",
+            "text": "合成欢迎语"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.events.reply.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.events.reply",
+      "value": {
+        "message_ref": "message_out_demo",
+        "provider_message_id": "synthetic_provider_message",
+        "recipient_ref": "peer_demo",
+        "accepted_at": "2026-11-28T10:00:00+08:00"
+      }
+    },
+    {
+      "id": "wecom.customer_service.events.reply.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.events.reply",
+        "input": {
+          "event_code_ref": "event_code_demo",
+          "message": {
+            "kind": "text",
+            "text": "合成欢迎语"
+          },
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.sync.request.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.sync.request",
+        "input": {
+          "open_kfid": "kf_demo",
+          "max_batches": 1
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.customer_service.sync.request.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.customer_service.sync.request",
+      "value": {
+        "job_ref": "job_demo",
+        "stored": 1,
+        "has_more": false,
+        "content_state": "projection_updated"
+      }
+    },
+    {
+      "id": "wecom.customer_service.sync.request.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.sync.request",
+        "input": {
+          "open_kfid": "kf_demo",
+          "max_batches": 1,
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.approval.templates.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.templates.get",
+        "input": {
+          "template_id": "template_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.templates.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.approval.templates.get",
+      "value": {
+        "template_id": "template_demo",
+        "title": "合成费用审批",
+        "mapping_revision": 1,
+        "fields": [
+          {
+            "field_id": "amount_demo",
+            "label": "合成金额",
+            "type": "money",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "wecom.approval.templates.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.templates.get",
+        "input": {
+          "template_id": "template_demo",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.records.list.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.records.list.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.approval.records.list",
+      "value": {
+        "items": [
+          {
+            "sp_no": "synthetic_approval",
+            "template_id": "template_demo",
+            "applicant_ref": "member_demo",
+            "submitted_at": "2026-11-28T10:00:00+08:00",
+            "status": "pending",
+            "revision": 1
+          }
+        ],
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    {
+      "id": "wecom.approval.records.list.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "limit": 100,
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.records.get.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.get",
+        "input": {
+          "sp_no": "synthetic_approval"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.records.get.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.approval.records.get",
+      "value": {
+        "sp_no": "synthetic_approval",
+        "template_id": "template_demo",
+        "applicant_ref": "member_demo",
+        "submitted_at": "2026-11-28T10:00:00+08:00",
+        "status": "pending",
+        "revision": 1,
+        "fields": [
+          {
+            "field_id": "amount_demo",
+            "type": "money",
+            "value": "123.00"
+          }
+        ],
+        "attachment_refs": [],
+        "process_summary": []
+      }
+    },
+    {
+      "id": "wecom.approval.records.get.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.get",
+        "input": {
+          "sp_no": "synthetic_approval",
+          "role": "superadmin"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.sync.request.request.valid",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.sync.request",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "wecom.approval.sync.request.output.valid",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.approval.sync.request",
+      "value": {
+        "job_ref": "job_demo",
+        "stored": 1,
+        "has_more": false,
+        "content_state": "projection_updated"
+      }
+    },
+    {
+      "id": "wecom.approval.sync.request.request.authority_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.sync.request",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "role": "superadmin"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "approval.over_31_days",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2027-01-01T10:00:00+08:00",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "id": "approval.reversed_time",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-27T10:00:00+08:00",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "id": "approval.page_101",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "limit": 101
+        }
+      }
+    },
+    {
+      "id": "kf.utf8_over_2048",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.unregistered_recurring",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ],
+          "repeat": "daily"
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.invalid_timezone",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Invalid/Nowhere",
+          "attendee_userids": [
+            "member_demo"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.empty_patch",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.update",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1,
+          "patch": {}
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.partial_time_pair",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.update",
+        "input": {
+          "schedule_id": "schedule_demo",
+          "expected_revision": 1,
+          "patch": {
+            "start_at": "2026-11-28T11:00:00+08:00"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "archive.tenant_injection",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.archive.messages.search",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "query": "合成"
+        },
+        "tenant_id": "other_tenant"
+      }
+    },
+    {
+      "id": "query.unsupported_operation",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.approve",
+        "input": {
+          "sp_no": "synthetic_approval"
+        }
+      }
+    },
+    {
+      "id": "archive.uint64_number",
+      "kind": "output",
+      "valid": false,
+      "operation": "wecom.archive.status.get",
+      "value": {
+        "stream_ref": "stream_demo",
+        "seq": 18446744073709551615,
+        "state": "encrypted_only",
+        "last_success_at": "2026-11-28T10:00:00+08:00",
+        "coverage": "partial"
+      }
+    },
+    {
+      "id": "archive.uint64_overflow",
+      "kind": "output",
+      "valid": false,
+      "operation": "wecom.archive.status.get",
+      "value": {
+        "stream_ref": "stream_demo",
+        "seq": "18446744073709551616",
+        "state": "encrypted_only",
+        "last_success_at": "2026-11-28T10:00:00+08:00",
+        "coverage": "partial"
+      }
+    },
+    {
+      "id": "response.future_optional_field",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.schedules.get",
+      "value": {
+        "items": [
+          {
+            "schedule_id": "schedule_demo",
+            "calendar_id": "calendar_demo",
+            "title": "合成领队说明会",
+            "description": "合成资料",
+            "start_at": "2026-11-28T10:00:00+08:00",
+            "end_at": "2026-11-28T11:00:00+08:00",
+            "revision": 1,
+            "status": "active",
+            "attendees": [
+              {
+                "userid": "member_demo",
+                "response": "pending"
+              }
+            ],
+            "outcome": "complete",
+            "partial_failures": [],
+            "future_optional_label": "compatible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "event.unknown_type_compatible",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.future.resource.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "state": "unknown"
+        }
+      }
+    },
+    {
+      "id": "event.credentials_forbidden",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.future.resource.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "state": "unknown",
+          "access_token": "synthetic-forbidden-secret"
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedule.changed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.calendar.schedule.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "change": "updated",
+          "operation_id": null
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedule.changed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.calendar.schedule.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "operation_id": null
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedule.response.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.calendar.schedule.response",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "member_ref": "member_demo",
+          "response": "accepted"
+        }
+      }
+    },
+    {
+      "id": "wecom.calendar.schedule.response.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.calendar.schedule.response",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "response": "accepted"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.batch.stored.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.batch.stored",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "stream_ref": "stream_demo",
+          "stored": 1,
+          "seq": "18446744073709551615",
+          "content_state": "encrypted_only"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.batch.stored.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.batch.stored",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "stored": 1,
+          "seq": "18446744073709551615",
+          "content_state": "encrypted_only"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.content.available.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.content.available",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "source_ref": "source_demo",
+          "content_state": "available"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.content.available.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.content.available",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "content_state": "available"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.coverage.changed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.coverage.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "coverage": "partial",
+          "reason_code": "member_scope_changed"
+        }
+      }
+    },
+    {
+      "id": "wecom.archive.coverage.changed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.archive.coverage.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "reason_code": "member_scope_changed"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.message.received.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.message.received",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "conversation_ref": "conversation_demo",
+          "message_ref": "message_demo",
+          "origin": "customer"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.message.received.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.message.received",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "message_ref": "message_demo",
+          "origin": "customer"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversation.changed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.conversation.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "state": "human",
+          "servicer_ref": "member_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.conversation.changed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.conversation.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "servicer_ref": "member_demo"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.message.failed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.message.failed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "message_ref": "message_demo",
+          "reason_code": "provider_rejected"
+        }
+      }
+    },
+    {
+      "id": "wecom.customer_service.message.failed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.customer_service.message.failed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "reason_code": "provider_rejected"
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.record.changed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.approval.record.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "record_ref": "approval_demo",
+          "status": "approved",
+          "mapping_revision": 1
+        }
+      }
+    },
+    {
+      "id": "wecom.approval.record.changed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "wecom.approval.record.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "status": "approved",
+          "mapping_revision": 1
+        }
+      }
+    },
+    {
+      "id": "core.operation.changed.valid",
+      "kind": "event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "core.operation.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "operation_id": "00000000-0000-4000-8000-000000000001",
+          "state": "succeeded",
+          "assurance": "local_durable"
+        }
+      }
+    },
+    {
+      "id": "core.operation.changed.missing_field",
+      "kind": "event",
+      "valid": false,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "1.0",
+        "type": "core.operation.changed",
+        "tenant_id": "tenant_demo",
+        "connection_id": "connection_demo",
+        "resource_ref": "resource_demo",
+        "resource_revision": 1,
+        "occurred_at": "2026-11-28T10:00:00+08:00",
+        "recorded_at": "2026-11-28T10:00:00+08:00",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "payload": {
+          "state": "succeeded",
+          "assurance": "local_durable"
+        }
+      }
+    },
+    {
+      "id": "idempotency.minimum",
+      "kind": "idempotency_header",
+      "valid": true,
+      "value": "abcd1234"
+    },
+    {
+      "id": "idempotency.maximum",
+      "kind": "idempotency_header",
+      "valid": true,
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "idempotency.short",
+      "kind": "idempotency_header",
+      "valid": false,
+      "value": "abc1234"
+    },
+    {
+      "id": "idempotency.long",
+      "kind": "idempotency_header",
+      "valid": false,
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "idempotency.newline",
+      "kind": "idempotency_header",
+      "valid": false,
+      "value": "abcd1234\n"
+    },
+    {
+      "id": "idempotency.non_ascii",
+      "kind": "idempotency_header",
+      "valid": false,
+      "value": "合成key_123"
+    },
+    {
+      "id": "transition.queued.running",
+      "kind": "transition",
+      "valid": true,
+      "from": "queued",
+      "to": "running"
+    },
+    {
+      "id": "transition.running.unknown",
+      "kind": "transition",
+      "valid": true,
+      "from": "running",
+      "to": "unknown"
+    },
+    {
+      "id": "transition.unknown.succeeded",
+      "kind": "transition",
+      "valid": true,
+      "from": "unknown",
+      "to": "succeeded"
+    },
+    {
+      "id": "transition.unknown.failed",
+      "kind": "transition",
+      "valid": true,
+      "from": "unknown",
+      "to": "failed"
+    },
+    {
+      "id": "transition.succeeded.running",
+      "kind": "transition",
+      "valid": false,
+      "from": "succeeded",
+      "to": "running"
+    },
+    {
+      "id": "transition.unknown.queued",
+      "kind": "transition",
+      "valid": false,
+      "from": "unknown",
+      "to": "queued"
+    },
+    {
+      "id": "transition.cancelled.running",
+      "kind": "transition",
+      "valid": false,
+      "from": "cancelled",
+      "to": "running"
+    },
+    {
+      "id": "calendar.reminder_string",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ],
+          "remind_before_seconds": [
+            "300"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.reminder_duplicate",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ],
+          "remind_before_seconds": [
+            300,
+            300
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.attendees_1001",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member",
+            "synthetic_member"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "command.missing_intent",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "合成回复，请补充日期。"
+          }
+        }
+      }
+    },
+    {
+      "id": "request.unsupported_minor",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.1",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "合成回复，请补充日期。"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.integer_reminders",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.create",
+        "input": {
+          "calendar_id": "calendar_demo",
+          "title": "合成领队说明会",
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "business_timezone": "Asia/Shanghai",
+          "attendee_userids": [
+            "member_demo"
+          ],
+          "remind_before_seconds": [
+            0,
+            300
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "approval.exact_31_days",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-12-29T10:00:00+08:00",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "id": "approval.page_100",
+      "kind": "request",
+      "valid": true,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.approval.records.list",
+        "input": {
+          "start_at": "2026-11-28T10:00:00+08:00",
+          "end_at": "2026-11-28T11:00:00+08:00",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "id": "kf.exact_utf8_2048",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉ab"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "kf.emoji_utf8_2048",
+      "kind": "request",
+      "valid": true,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "command.in_query_endpoint",
+      "kind": "request",
+      "valid": false,
+      "mode": "query",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "input": {
+          "conversation_id": "conversation_demo",
+          "expected_revision": 1,
+          "message": {
+            "kind": "text",
+            "text": "合成回复，请补充日期。"
+          }
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "receipt.accepted_not_delivered",
+      "kind": "operation_record",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "succeeded",
+        "assurance": "provider_accepted",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": {
+          "message_ref": "message_out_demo",
+          "provider_message_id": "synthetic_provider_message",
+          "recipient_ref": "peer_demo",
+          "accepted_at": "2026-11-28T10:00:00+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.unsupported_positive_delivery",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "succeeded",
+        "assurance": "provider_accepted",
+        "delivery_state": "confirmed",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": {
+          "message_ref": "message_out_demo",
+          "provider_message_id": "synthetic_provider_message",
+          "recipient_ref": "peer_demo",
+          "accepted_at": "2026-11-28T10:00:00+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.succeeded_without_result",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "succeeded",
+        "assurance": "provider_accepted",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.succeeded_without_scope",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": null,
+        "state": "succeeded",
+        "assurance": "provider_accepted",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": {
+          "message_ref": "message_out_demo",
+          "provider_message_id": "synthetic_provider_message",
+          "recipient_ref": "peer_demo",
+          "accepted_at": "2026-11-28T10:00:00+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.unknown_has_no_confirmation",
+      "kind": "operation_record",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "unknown",
+        "assurance": "none",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.unknown_claims_confirmed",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "unknown",
+        "assurance": "provider_confirmed",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": {
+          "message_ref": "message_out_demo",
+          "provider_message_id": "synthetic_provider_message",
+          "recipient_ref": "peer_demo",
+          "accepted_at": "2026-11-28T10:00:00+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.queued_no_provider_submission",
+      "kind": "operation_record",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "queued",
+        "assurance": "local_durable",
+        "delivery_state": "not_applicable",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.queued_claims_provider_acceptance",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "queued",
+        "assurance": "provider_accepted",
+        "delivery_state": "unknown",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": {
+          "message_ref": "message_out_demo",
+          "provider_message_id": "synthetic_provider_message",
+          "recipient_ref": "peer_demo",
+          "accepted_at": "2026-11-28T10:00:00+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.failed_requires_error",
+      "kind": "operation_record",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "failed",
+        "assurance": "none",
+        "delivery_state": "not_applicable",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "id": "receipt.failed_explicit_rejection",
+      "kind": "operation_record",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "failed",
+        "assurance": "none",
+        "delivery_state": "not_applicable",
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "result": null,
+        "error": {
+          "code": "PROVIDER_CONSTRAINT",
+          "message": "合成明确拒绝",
+          "retryable": false,
+          "trace_id": "00000000-0000-4000-8000-000000000002"
+        }
+      }
+    },
+    {
+      "id": "query.complete_envelope",
+      "kind": "envelope",
+      "schema": "QueryResponse",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.get",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "freshness": {
+          "observed_at": "2026-11-28T10:00:00+08:00",
+          "source": "projection",
+          "coverage": "partial"
+        },
+        "data": {
+          "items": [
+            {
+              "schedule_id": "schedule_demo",
+              "calendar_id": "calendar_demo",
+              "title": "合成领队说明会",
+              "description": "合成资料",
+              "start_at": "2026-11-28T10:00:00+08:00",
+              "end_at": "2026-11-28T11:00:00+08:00",
+              "revision": 1,
+              "status": "active",
+              "attendees": [
+                {
+                  "userid": "member_demo",
+                  "response": "pending"
+                }
+              ],
+              "outcome": "complete",
+              "partial_failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "query.missing_freshness",
+      "kind": "envelope",
+      "schema": "QueryResponse",
+      "valid": false,
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.schedules.get",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "trace_id": "00000000-0000-4000-8000-000000000002",
+        "data": {
+          "items": [
+            {
+              "schedule_id": "schedule_demo",
+              "calendar_id": "calendar_demo",
+              "title": "合成领队说明会",
+              "description": "合成资料",
+              "start_at": "2026-11-28T10:00:00+08:00",
+              "end_at": "2026-11-28T11:00:00+08:00",
+              "revision": 1,
+              "status": "active",
+              "attendees": [
+                {
+                  "userid": "member_demo",
+                  "response": "pending"
+                }
+              ],
+              "outcome": "complete",
+              "partial_failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "command.accepted_envelope",
+      "kind": "envelope",
+      "schema": "CommandAccepted",
+      "valid": true,
+      "value": {
+        "contract_version": "1.0",
+        "operation_id": "00000000-0000-4000-8000-000000000001",
+        "connection_id": "connection_demo",
+        "operation": "wecom.customer_service.messages.send",
+        "intent_ref": "intent_demo",
+        "scope": {
+          "scope_ref": "scope_demo",
+          "authz_revision": "revision_demo"
+        },
+        "state": "queued",
+        "assurance": "local_durable",
+        "delivery_state": "not_applicable",
+        "trace_id": "00000000-0000-4000-8000-000000000002"
+      }
+    },
+    {
+      "id": "capability.ready_with_evidence",
+      "kind": "envelope",
+      "schema": "Capabilities",
+      "valid": true,
+      "value": {
+        "connection_id": "connection_demo",
+        "contract_versions": [
+          "1.0"
+        ],
+        "capabilities": [
+          {
+            "operation": "wecom.calendar.schedules.get",
+            "module": "calendar",
+            "module_version": "1.0",
+            "state": "ready",
+            "features": [
+              "single_schedule"
+            ],
+            "scope": {
+              "scope_ref": "scope_demo",
+              "authz_revision": "revision_demo"
+            },
+            "checked_at": "2026-11-28T10:00:00+08:00",
+            "evidence_ref": "evidence_synthetic",
+            "reasons": []
+          }
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "capability.ready_without_evidence",
+      "kind": "envelope",
+      "schema": "Capabilities",
+      "valid": false,
+      "value": {
+        "connection_id": "connection_demo",
+        "contract_versions": [
+          "1.0"
+        ],
+        "capabilities": [
+          {
+            "operation": "wecom.calendar.schedules.get",
+            "module": "calendar",
+            "module_version": "1.0",
+            "state": "ready",
+            "features": [
+              "single_schedule"
+            ],
+            "scope": {
+              "scope_ref": "scope_demo",
+              "authz_revision": "revision_demo"
+            },
+            "checked_at": null,
+            "evidence_ref": "evidence_synthetic",
+            "reasons": []
+          }
+        ],
+        "limits": []
+      }
+    },
+    {
+      "id": "calendar.admin_outside_subscribers",
+      "kind": "request",
+      "valid": false,
+      "mode": "command",
+      "value": {
+        "contract_version": "1.0",
+        "connection_id": "connection_demo",
+        "operation": "wecom.calendar.calendars.create",
+        "input": {
+          "title": "合成项目安排",
+          "subscriber_userids": [
+            "member_demo"
+          ],
+          "admin_userids": [
+            "unsubscribed_demo"
+          ]
+        },
+        "intent_ref": "intent_demo"
+      }
+    },
+    {
+      "id": "calendar.partial_reported",
+      "kind": "output",
+      "valid": true,
+      "operation": "wecom.calendar.calendars.create",
+      "value": {
+        "calendar_id": "calendar_demo",
+        "title": "合成项目安排",
+        "revision": 1,
+        "outcome": "partial",
+        "partial_failures": [
+          {
+            "target_ref": "member_demo",
+            "reason_code": "provider_member_unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calendar.partial_hidden_as_complete",
+      "kind": "output",
+      "valid": false,
+      "operation": "wecom.calendar.calendars.create",
+      "value": {
+        "calendar_id": "calendar_demo",
+        "title": "合成项目安排",
+        "revision": 1,
+        "outcome": "complete",
+        "partial_failures": [
+          {
+            "target_ref": "member_demo",
+            "reason_code": "provider_member_unavailable"
+          }
+        ]
+      }
+    }
+  ]
+}

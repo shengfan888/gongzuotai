@@ -1,0 +1,172 @@
+[
+  {
+    "id": "PAGE-WEB-01",
+    "path": "/",
+    "purpose": "三业务入口、快速需求、精选案例、服务流程、可信信息及投诉入口"
+  },
+  {
+    "id": "PAGE-WEB-02",
+    "path": "/services/:line",
+    "purpose": "业务场景、服务边界、常见问题；选择模板或提交需求"
+  },
+  {
+    "id": "PAGE-WEB-03",
+    "path": "/templates",
+    "purpose": "方案模板与授权案例按标签切换，按业务、区域、人数、时长、预算口径筛选；收藏与复制"
+  },
+  {
+    "id": "PAGE-WEB-04",
+    "path": "/templates/:id",
+    "purpose": "方案亮点、适用条件、估算依据、已验证日期；复制并重新计算"
+  },
+  {
+    "id": "PAGE-WEB-05",
+    "path": "/resources",
+    "purpose": "资源地图及列表；查看公开资料，不展示采购成本和私人联系人"
+  },
+  {
+    "id": "PAGE-WEB-06",
+    "path": "/cases/:id",
+    "purpose": "已授权案例、真实/演示标识、可复制版本、来源与纠错入口"
+  },
+  {
+    "id": "PAGE-WEB-07",
+    "path": "/help",
+    "purpose": "服务流程、投诉售后、隐私说明、使用帮助、联系人信息"
+  },
+  {
+    "id": "PAGE-WEB-08",
+    "path": "/s/:share_token",
+    "purpose": "独立公开分享页；只读发布快照和允许复制的脱敏方案"
+  },
+  {
+    "id": "PAGE-WEB-09",
+    "path": "/requirements/new",
+    "purpose": "三业务统一需求向导；保存草稿、提交、查看回执"
+  },
+  {
+    "id": "PAGE-CLI-01",
+    "path": "/work/projects",
+    "purpose": "我的需求与项目，按状态筛选，新建、继续编辑、归档"
+  },
+  {
+    "id": "PAGE-CLI-02",
+    "path": "/work/projects/:id",
+    "purpose": "需求、方案、报价、合同、报告、服务进度分栏"
+  },
+  {
+    "id": "PAGE-CLI-03",
+    "path": "/work/projects/:id/planner",
+    "purpose": "资源库、地图、时间线、费用面板，添加替换、锁定、比较"
+  },
+  {
+    "id": "PAGE-CLI-04",
+    "path": "/work/projects/:id/quotes",
+    "purpose": "查看指定接收方报价，提出调整、确认、查看旧版"
+  },
+  {
+    "id": "PAGE-CLI-05",
+    "path": "/work/projects/:id/reports",
+    "purpose": "按阶段生成、选择模板、购买权益、申请专家、导出"
+  },
+  {
+    "id": "PAGE-CLI-06",
+    "path": "/work/settings",
+    "purpose": "企业品牌、成员、权限及账单；个人用户显示个人设置"
+  },
+  {
+    "id": "PAGE-PAR-01",
+    "path": "/join/:token",
+    "purpose": "邀请说明、低门槛登记、验证、选择自己或代登记"
+  },
+  {
+    "id": "PAGE-PAR-02",
+    "path": "/me/activities",
+    "purpose": "个人活动记录与状态，不展示其他企业的项目资料"
+  },
+  {
+    "id": "PAGE-PAR-03",
+    "path": "/me/activities/:id",
+    "purpose": "本人行程、通知、签到、照片、反馈、资料领取"
+  },
+  {
+    "id": "PAGE-PAR-04",
+    "path": "/me/activities/:id/feedback",
+    "purpose": "署名或对组织者匿名、提交后回复与处理状态"
+  },
+  {
+    "id": "PAGE-COL-01",
+    "path": "/collab/projects/:id",
+    "purpose": "本方发布版本、工作、相关文件、费用与待确认变更"
+  },
+  {
+    "id": "PAGE-COL-02",
+    "path": "/collab/projects/:id/requests",
+    "purpose": "提需求、跟进回复、上传交付物、确认完成"
+  },
+  {
+    "id": "PAGE-SUP-01",
+    "path": "/supplier/invites/:token",
+    "purpose": "邀请接收与主体关联，过期或已使用提示"
+  },
+  {
+    "id": "PAGE-SUP-02",
+    "path": "/supplier/onboarding",
+    "purpose": "分步入驻、进度、保存继续、补正和人工协助"
+  },
+  {
+    "id": "PAGE-SUP-03",
+    "path": "/supplier/resources",
+    "purpose": "资源及SKU列表、审核状态、复制、编辑与停用"
+  },
+  {
+    "id": "PAGE-SUP-04",
+    "path": "/supplier/resources/:id/edit",
+    "purpose": "分类动态表单、照片示例、价格档期和预览"
+  },
+  {
+    "id": "PAGE-SUP-05",
+    "path": "/supplier/orders",
+    "purpose": "本方询价、采购确认、交付、争议与结算进度"
+  },
+  {
+    "id": "PAGE-OPS-01",
+    "path": "/ops/projects",
+    "purpose": "需求分派、项目阶段、异常、待办、负责人"
+  },
+  {
+    "id": "PAGE-OPS-02",
+    "path": "/ops/projects/:id",
+    "purpose": "项目底稿、采购、角色、版本、报价、协作发布及售后"
+  },
+  {
+    "id": "PAGE-OPS-03",
+    "path": "/ops/suppliers",
+    "purpose": "邀请、审核、补正、到期复核、供应商停用"
+  },
+  {
+    "id": "PAGE-OPS-04",
+    "path": "/ops/catalog",
+    "purpose": "资源、SKU、模板、可用性、报价规则、内容审核"
+  },
+  {
+    "id": "PAGE-OPS-05",
+    "path": "/ops/reports",
+    "purpose": "模板版本、付费订单、专家任务和交付审核"
+  },
+  {
+    "id": "PAGE-OPS-06",
+    "path": "/ops/finance",
+    "purpose": "收付款、对账、退款、供应商结算；独立财务权限"
+  },
+  {
+    "id": "PAGE-OPS-07",
+    "path": "/ops/settings",
+    "purpose": "字典、服务范围、渠道开关、权限、审计、保留周期"
+  },
+  {
+    "id": "PAGE-OPS-08",
+    "path": "/ops/quality",
+    "purpose": "反馈、服务评价、投诉、事故、复盘及改进任务"
+  }
+]

@@ -1,0 +1,3808 @@
+{
+  "project": "wecom-capabilities",
+  "contract_version": "1.0",
+  "status": "design_baseline_not_deployed",
+  "modules": [
+    {
+      "id": "calendar",
+      "provider": "wecom",
+      "enabled_by_default": false
+    },
+    {
+      "id": "archive",
+      "provider": "wecom",
+      "enabled_by_default": false
+    },
+    {
+      "id": "customer_service",
+      "provider": "wecom",
+      "enabled_by_default": false
+    },
+    {
+      "id": "approval",
+      "provider": "wecom",
+      "enabled_by_default": false
+    }
+  ],
+  "extensions": [
+    {
+      "provider": "weixin",
+      "module": "clawbot",
+      "status": "external_runtime_first",
+      "registered_operations": []
+    },
+    {
+      "provider": "wecom",
+      "module": "mail",
+      "status": "reserved",
+      "registered_operations": []
+    },
+    {
+      "provider": "wecom",
+      "module": "drive",
+      "status": "reserved",
+      "registered_operations": []
+    }
+  ],
+  "permissions": [
+    "wecom.approval.read",
+    "wecom.approval.sync",
+    "wecom.archive.media",
+    "wecom.archive.metadata",
+    "wecom.archive.read",
+    "wecom.archive.sync",
+    "wecom.calendar.read",
+    "wecom.calendar.write",
+    "wecom.customer_service.assign",
+    "wecom.customer_service.read",
+    "wecom.customer_service.send",
+    "wecom.customer_service.sync"
+  ],
+  "operations": [
+    {
+      "id": "wecom.calendar.calendars.create",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.calendar.write",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "notify_members",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "admin_userids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "subscriber_userids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "title",
+          "subscriber_userids"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "partial_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "reason_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "target_ref",
+                "reason_code"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "calendar_id",
+          "title",
+          "revision",
+          "outcome",
+          "partial_failures"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-CREATE"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "CAL-01",
+        "CAL-04"
+      ],
+      "semantic_rules": [
+        "calendar_admin_scope"
+      ],
+      "title": "创建私有日历"
+    },
+    {
+      "id": "wecom.calendar.schedules.list",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.calendar.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "calendar_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schedule_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "calendar_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "start_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "cancelled",
+                    "unknown"
+                  ]
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "userid": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "response": {
+                        "type": "string",
+                        "enum": [
+                          "accepted",
+                          "declined",
+                          "tentative",
+                          "pending",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "userid",
+                      "response"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "minItems": 0,
+                  "maxItems": 1000
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "partial"
+                  ]
+                },
+                "partial_failures": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "target_ref": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "reason_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "required": [
+                      "target_ref",
+                      "reason_code"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "minItems": 0,
+                  "maxItems": 2000
+                }
+              },
+              "required": [
+                "schedule_id",
+                "calendar_id",
+                "title",
+                "description",
+                "start_at",
+                "end_at",
+                "revision",
+                "status",
+                "attendees",
+                "outcome",
+                "partial_failures"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-LIST",
+        "CAL-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "CAL-02",
+        "CORE-05"
+      ],
+      "semantic_rules": [],
+      "title": "列出本应用日程"
+    },
+    {
+      "id": "wecom.calendar.schedules.get",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.calendar.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "schedule_ids"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schedule_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "calendar_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "start_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "cancelled",
+                    "unknown"
+                  ]
+                },
+                "attendees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "userid": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "response": {
+                        "type": "string",
+                        "enum": [
+                          "accepted",
+                          "declined",
+                          "tentative",
+                          "pending",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "userid",
+                      "response"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "minItems": 0,
+                  "maxItems": 1000
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "partial"
+                  ]
+                },
+                "partial_failures": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "target_ref": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "reason_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "required": [
+                      "target_ref",
+                      "reason_code"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "minItems": 0,
+                  "maxItems": 2000
+                }
+              },
+              "required": [
+                "schedule_id",
+                "calendar_id",
+                "title",
+                "description",
+                "start_at",
+                "end_at",
+                "revision",
+                "status",
+                "attendees",
+                "outcome",
+                "partial_failures"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-GET"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "CAL-02"
+      ],
+      "semantic_rules": [],
+      "title": "读取日程详情"
+    },
+    {
+      "id": "wecom.calendar.schedules.create",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.calendar.write",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "notify_members",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "business_timezone": {
+            "type": "string",
+            "enum": [
+              "Asia/Shanghai",
+              "America/New_York",
+              "UTC"
+            ]
+          },
+          "attendee_userids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "remind_before_seconds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "enum": [
+                0,
+                300,
+                900,
+                3600,
+                86400
+              ]
+            },
+            "maxItems": 5,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "calendar_id",
+          "title",
+          "start_at",
+          "end_at",
+          "business_timezone",
+          "attendee_userids"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "cancelled",
+              "unknown"
+            ]
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userid": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "response": {
+                  "type": "string",
+                  "enum": [
+                    "accepted",
+                    "declined",
+                    "tentative",
+                    "pending",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "userid",
+                "response"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "partial_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "reason_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "target_ref",
+                "reason_code"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "schedule_id",
+          "calendar_id",
+          "title",
+          "description",
+          "start_at",
+          "end_at",
+          "revision",
+          "status",
+          "attendees",
+          "outcome",
+          "partial_failures"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-SCHEDULE",
+        "CAL-OV"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "CAL-01",
+        "CAL-03",
+        "CAL-04"
+      ],
+      "semantic_rules": [
+        "end_after_start",
+        "timezone_valid"
+      ],
+      "title": "创建单次日程"
+    },
+    {
+      "id": "wecom.calendar.schedules.update",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.calendar.write",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "notify_members",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "patch": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "location": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "start_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "attendee_userids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "minItems": 0,
+                "maxItems": 1000
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "schedule_id",
+          "expected_revision",
+          "patch"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "cancelled",
+              "unknown"
+            ]
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userid": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "response": {
+                  "type": "string",
+                  "enum": [
+                    "accepted",
+                    "declined",
+                    "tentative",
+                    "pending",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "userid",
+                "response"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "partial_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "reason_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "target_ref",
+                "reason_code"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "schedule_id",
+          "calendar_id",
+          "title",
+          "description",
+          "start_at",
+          "end_at",
+          "revision",
+          "status",
+          "attendees",
+          "outcome",
+          "partial_failures"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-UPDATE",
+        "CAL-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "CAL-03",
+        "CORE-04"
+      ],
+      "semantic_rules": [
+        "patch_time_pair"
+      ],
+      "title": "更新单次日程"
+    },
+    {
+      "id": "wecom.calendar.schedules.cancel",
+      "module": "calendar",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.calendar.write",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "notify_members",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "schedule_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "calendar_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "cancelled",
+              "unknown"
+            ]
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userid": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "response": {
+                  "type": "string",
+                  "enum": [
+                    "accepted",
+                    "declined",
+                    "tentative",
+                    "pending",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "userid",
+                "response"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "partial_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "reason_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "target_ref",
+                "reason_code"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "schedule_id",
+          "calendar_id",
+          "title",
+          "description",
+          "start_at",
+          "end_at",
+          "revision",
+          "status",
+          "attendees",
+          "outcome",
+          "partial_failures"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-CANCEL",
+        "CAL-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "CAL-04",
+        "CORE-04"
+      ],
+      "semantic_rules": [],
+      "title": "取消日程"
+    },
+    {
+      "id": "wecom.archive.status.get",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.archive.metadata",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "stream_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "seq": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "encrypted_only",
+              "processing",
+              "ready",
+              "degraded"
+            ]
+          },
+          "last_success_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "partial",
+              "verified_scope"
+            ]
+          }
+        },
+        "required": [
+          "stream_ref",
+          "seq",
+          "state",
+          "last_success_at",
+          "coverage"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-FAQ"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-01",
+        "ARC-02"
+      ],
+      "semantic_rules": [],
+      "title": "查看采集状态"
+    },
+    {
+      "id": "wecom.archive.members.list",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.archive.metadata",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "edition": {
+            "type": "string",
+            "enum": [
+              "all",
+              "office",
+              "service",
+              "enterprise"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0,
+            "maxItems": 100000
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "member_ids",
+          "observed_at"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-MEMBERS"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-01"
+      ],
+      "semantic_rules": [],
+      "title": "查询开启成员"
+    },
+    {
+      "id": "wecom.archive.messages.search",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.archive.read",
+      "principal": "delegated_or_workload",
+      "phase": "D3",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "start_at",
+          "end_at"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "message_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "conversation_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "source_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "occurred_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "content_state": {
+                  "type": "string",
+                  "enum": [
+                    "encrypted",
+                    "available",
+                    "restricted",
+                    "unsupported",
+                    "expired"
+                  ]
+                },
+                "body": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 65536
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "media_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                    "not": {
+                      "pattern": "[^a-z0-9_-]"
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                }
+              },
+              "required": [
+                "message_ref",
+                "conversation_ref",
+                "source_ref",
+                "occurred_at",
+                "kind",
+                "content_state",
+                "body",
+                "media_refs"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-CONSENT"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-03",
+        "ARC-04",
+        "CORE-01"
+      ],
+      "semantic_rules": [
+        "end_after_start"
+      ],
+      "title": "受权搜索存档"
+    },
+    {
+      "id": "wecom.archive.messages.get",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.archive.read",
+      "principal": "delegated_or_workload",
+      "phase": "D3",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          }
+        },
+        "required": [
+          "message_ref"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "conversation_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "source_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "content_state": {
+            "type": "string",
+            "enum": [
+              "encrypted",
+              "available",
+              "restricted",
+              "unsupported",
+              "expired"
+            ]
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 65536
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+              "not": {
+                "pattern": "[^a-z0-9_-]"
+              }
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "message_ref",
+          "conversation_ref",
+          "source_ref",
+          "occurred_at",
+          "kind",
+          "content_state",
+          "body",
+          "media_refs"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-CONSENT"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-03",
+        "ARC-04"
+      ],
+      "semantic_rules": [],
+      "title": "读取单条存档"
+    },
+    {
+      "id": "wecom.archive.media.get",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.archive.media",
+      "principal": "delegated_or_workload",
+      "phase": "D3",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "media_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          }
+        },
+        "required": [
+          "media_ref"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "media_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "available",
+              "restricted",
+              "failed",
+              "expired"
+            ]
+          },
+          "mime_type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "media_ref",
+          "state",
+          "mime_type",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-FAQ"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-05",
+        "SEC-02"
+      ],
+      "semantic_rules": [],
+      "title": "读取媒体元数据"
+    },
+    {
+      "id": "wecom.archive.sync.request",
+      "module": "archive",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.archive.sync",
+      "principal": "workload_only",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "local_ingest",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_batches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "job_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "stored": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "content_state": {
+            "type": "string",
+            "enum": [
+              "projection_updated",
+              "encrypted_only",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "job_ref",
+          "stored",
+          "has_more",
+          "content_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-FAQ"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "ARC-02",
+        "ARC-05",
+        "OPS-01"
+      ],
+      "semantic_rules": [],
+      "title": "调度存档采集"
+    },
+    {
+      "id": "wecom.customer_service.accounts.list",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.customer_service.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "open_kfid": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "open_kfid",
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-ACCOUNTS",
+        "KF-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "KF-01"
+      ],
+      "semantic_rules": [],
+      "title": "查询客服账号"
+    },
+    {
+      "id": "wecom.customer_service.conversations.get",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.customer_service.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "open_kfid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "peer_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "unassigned",
+              "agent",
+              "queue",
+              "human",
+              "closed",
+              "unknown"
+            ]
+          },
+          "servicer_userid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "reply_budget": {
+            "type": "object",
+            "properties": {
+              "remaining": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "valid_until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "remaining",
+              "valid_until",
+              "confidence"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "conversation_id",
+          "open_kfid",
+          "peer_ref",
+          "state",
+          "servicer_userid",
+          "revision",
+          "reply_budget"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-ASSIGN",
+        "KF-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "KF-02",
+        "KF-04"
+      ],
+      "semantic_rules": [],
+      "title": "查询会话状态"
+    },
+    {
+      "id": "wecom.customer_service.messages.list",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.customer_service.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "message_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "conversation_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "provider_message_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "customer",
+                    "human",
+                    "agent",
+                    "system"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "body": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 65536
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "occurred_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "media_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                    "not": {
+                      "pattern": "[^a-z0-9_-]"
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "delivery_state": {
+                  "type": "string",
+                  "enum": [
+                    "not_applicable",
+                    "unknown",
+                    "confirmed",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "message_ref",
+                "conversation_id",
+                "provider_message_id",
+                "origin",
+                "kind",
+                "body",
+                "occurred_at",
+                "media_refs",
+                "delivery_state"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "KF-03",
+        "KF-06"
+      ],
+      "semantic_rules": [],
+      "title": "读取会话消息列表"
+    },
+    {
+      "id": "wecom.customer_service.messages.get",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.customer_service.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          }
+        },
+        "required": [
+          "message_ref"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "provider_message_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "human",
+              "agent",
+              "system"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 65536
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "media_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+              "not": {
+                "pattern": "[^a-z0-9_-]"
+              }
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "delivery_state": {
+            "type": "string",
+            "enum": [
+              "not_applicable",
+              "unknown",
+              "confirmed",
+              "failed"
+            ]
+          }
+        },
+        "required": [
+          "message_ref",
+          "conversation_id",
+          "provider_message_id",
+          "origin",
+          "kind",
+          "body",
+          "occurred_at",
+          "media_refs",
+          "delivery_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "KF-03",
+        "SEC-01"
+      ],
+      "semantic_rules": [],
+      "title": "读取单条客服消息"
+    },
+    {
+      "id": "wecom.customer_service.messages.send",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.customer_service.send",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "external_message",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "text"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "image",
+                      "file"
+                    ]
+                  },
+                  "media_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                    "not": {
+                      "pattern": "[^a-z0-9_-]"
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "media_ref"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "conversation_id",
+          "expected_revision",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "provider_message_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recipient_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "message_ref",
+          "provider_message_id",
+          "recipient_ref",
+          "accepted_at"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SEND",
+        "KF-SYNC"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "KF-02",
+        "KF-04",
+        "KF-05",
+        "KF-06"
+      ],
+      "semantic_rules": [
+        "utf8_2048"
+      ],
+      "title": "发送普通回复"
+    },
+    {
+      "id": "wecom.customer_service.conversations.assign",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.customer_service.assign",
+      "principal": "delegated_or_workload",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "routing_change",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "servicer_userid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "conversation_id",
+          "expected_revision",
+          "servicer_userid"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "open_kfid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "peer_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "unassigned",
+              "agent",
+              "queue",
+              "human",
+              "closed",
+              "unknown"
+            ]
+          },
+          "servicer_userid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "reply_budget": {
+            "type": "object",
+            "properties": {
+              "remaining": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "valid_until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "remaining",
+              "valid_until",
+              "confidence"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "conversation_id",
+          "open_kfid",
+          "peer_ref",
+          "state",
+          "servicer_userid",
+          "revision",
+          "reply_budget"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-ASSIGN",
+        "KF-OV"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "KF-04",
+        "KF-07"
+      ],
+      "semantic_rules": [],
+      "title": "转交人工接待"
+    },
+    {
+      "id": "wecom.customer_service.events.reply",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.customer_service.send",
+      "principal": "workload_only",
+      "phase": "D2",
+      "implementation": "design_only",
+      "risk": "external_message",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_code_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            },
+            "required": [
+              "kind",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "event_code_ref",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "provider_message_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recipient_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "message_ref",
+          "provider_message_id",
+          "recipient_ref",
+          "accepted_at"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-EVENT"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "KF-05",
+        "KF-08"
+      ],
+      "semantic_rules": [
+        "utf8_2048"
+      ],
+      "title": "发送事件响应"
+    },
+    {
+      "id": "wecom.customer_service.sync.request",
+      "module": "customer_service",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.customer_service.sync",
+      "principal": "workload_only",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "local_ingest",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "open_kfid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "max_batches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "open_kfid"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "job_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "stored": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "content_state": {
+            "type": "string",
+            "enum": [
+              "projection_updated",
+              "encrypted_only",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "job_ref",
+          "stored",
+          "has_more",
+          "content_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "KF-03",
+        "OPS-01"
+      ],
+      "semantic_rules": [],
+      "title": "调度客服同步"
+    },
+    {
+      "id": "wecom.approval.templates.get",
+      "module": "approval",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.approval.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "template_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "mapping_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "field_id",
+                "label",
+                "type",
+                "required"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "template_id",
+          "title",
+          "mapping_revision",
+          "fields"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "AP-TEMPLATE"
+      ],
+      "requires_provider_contract_review": true,
+      "acceptance_ids": [
+        "AP-01",
+        "AP-04"
+      ],
+      "semantic_rules": [],
+      "title": "查询审批模板"
+    },
+    {
+      "id": "wecom.approval.records.list",
+      "module": "approval",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.approval.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "template_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "applicant_userid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "start_at",
+          "end_at"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sp_no": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "template_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "applicant_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "sp_no",
+                "template_id",
+                "applicant_ref",
+                "submitted_at",
+                "status",
+                "revision"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "AP-LIST"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "AP-01",
+        "AP-02"
+      ],
+      "semantic_rules": [
+        "end_after_start",
+        "window_31d"
+      ],
+      "title": "查询审批单列表"
+    },
+    {
+      "id": "wecom.approval.records.get",
+      "module": "approval",
+      "provider": "wecom",
+      "mode": "query",
+      "permission": "wecom.approval.read",
+      "principal": "delegated_or_workload",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sp_no": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "sp_no"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "sp_no": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "template_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "applicant_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "submitted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "value": {
+                  "description": "授权字段的JSON值；不得直接透传完整上游对象。"
+                }
+              },
+              "required": [
+                "field_id",
+                "type",
+                "value"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "attachment_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+              "not": {
+                "pattern": "[^a-z0-9_-]"
+              }
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "process_summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                  "not": {
+                    "pattern": "[^a-z0-9_-]"
+                  }
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "comment": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 65536
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "actor_ref",
+                "status",
+                "comment"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "sp_no",
+          "template_id",
+          "applicant_ref",
+          "submitted_at",
+          "status",
+          "revision",
+          "fields",
+          "attachment_refs",
+          "process_summary"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "AP-GET"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "AP-01",
+        "AP-04",
+        "AP-05"
+      ],
+      "semantic_rules": [],
+      "title": "读取审批详情"
+    },
+    {
+      "id": "wecom.approval.sync.request",
+      "module": "approval",
+      "provider": "wecom",
+      "mode": "command",
+      "permission": "wecom.approval.sync",
+      "principal": "workload_only",
+      "phase": "D1",
+      "implementation": "design_only",
+      "risk": "local_ingest",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "template_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "start_at",
+          "end_at"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "job_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "stored": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "content_state": {
+            "type": "string",
+            "enum": [
+              "projection_updated",
+              "encrypted_only",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "job_ref",
+          "stored",
+          "has_more",
+          "content_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "AP-LIST",
+        "AP-GET"
+      ],
+      "requires_provider_contract_review": false,
+      "acceptance_ids": [
+        "AP-02",
+        "AP-03",
+        "OPS-01"
+      ],
+      "semantic_rules": [
+        "end_after_start",
+        "window_31d"
+      ],
+      "title": "调度审批同步"
+    }
+  ],
+  "events": [
+    {
+      "type": "wecom.calendar.schedule.changed",
+      "module": "calendar",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "cancelled"
+            ]
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "change",
+          "operation_id"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-CHANGED",
+        "CAL-DELETED"
+      ],
+      "requires_provider_contract_review": true,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.calendar.schedule.response",
+      "module": "calendar",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "member_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "response": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "declined",
+              "tentative",
+              "pending",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "member_ref",
+          "response"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "CAL-RESPONSE",
+        "CAL-GET"
+      ],
+      "requires_provider_contract_review": true,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.archive.batch.stored",
+      "module": "archive",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "stream_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "stored": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "seq": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "content_state": {
+            "const": "encrypted_only"
+          }
+        },
+        "required": [
+          "stream_ref",
+          "stored",
+          "seq",
+          "content_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK",
+        "ARC-NOTIFY"
+      ],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.archive.content.available",
+      "module": "archive",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "content_state": {
+            "type": "string",
+            "enum": [
+              "available",
+              "restricted",
+              "unsupported"
+            ]
+          }
+        },
+        "required": [
+          "source_ref",
+          "content_state"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-SDK"
+      ],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.archive.coverage.changed",
+      "module": "archive",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "partial",
+              "verified_scope"
+            ]
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "coverage",
+          "reason_code"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "ARC-MEMBERS",
+        "ARC-CONSENT"
+      ],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.customer_service.message.received",
+      "module": "customer_service",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "conversation_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "human",
+              "system"
+            ]
+          }
+        },
+        "required": [
+          "conversation_ref",
+          "message_ref",
+          "origin"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC",
+        "KF-NOTIFY"
+      ],
+      "requires_provider_contract_review": true,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.customer_service.conversation.changed",
+      "module": "customer_service",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unassigned",
+              "agent",
+              "queue",
+              "human",
+              "closed",
+              "unknown"
+            ]
+          },
+          "servicer_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                "not": {
+                  "pattern": "[^a-z0-9_-]"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "servicer_ref"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC"
+      ],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.customer_service.message.failed",
+      "module": "customer_service",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "message_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "message_ref",
+          "reason_code"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "KF-SYNC",
+        "KF-SEND"
+      ],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "wecom.approval.record.changed",
+      "module": "approval",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "record_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+            "not": {
+              "pattern": "[^a-z0-9_-]"
+            }
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "mapping_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "record_ref",
+          "status",
+          "mapping_revision"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [
+        "AP-CALLBACK",
+        "AP-GET"
+      ],
+      "requires_provider_contract_review": true,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    },
+    {
+      "type": "core.operation.changed",
+      "module": "core",
+      "payload_schema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "unknown",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "assurance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "local_durable",
+              "provider_accepted",
+              "provider_confirmed"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "state",
+          "assurance"
+        ],
+        "additionalProperties": true
+      },
+      "source_ids": [],
+      "requires_provider_contract_review": false,
+      "semantics": "local_normalized_event_not_provider_callback_schema"
+    }
+  ],
+  "limits": [
+    {
+      "key": "archive.pull_window_days",
+      "value": 5,
+      "unit": "days",
+      "authority": "provider",
+      "source_id": "ARC-FAQ"
+    },
+    {
+      "key": "archive.page_max",
+      "value": 1000,
+      "unit": "records",
+      "authority": "provider",
+      "source_id": "ARC-SDK"
+    },
+    {
+      "key": "archive.pull_rate",
+      "value": 4000,
+      "unit": "requests/minute",
+      "authority": "provider",
+      "source_id": "ARC-SDK"
+    },
+    {
+      "key": "archive.media_rate",
+      "value": 25000,
+      "unit": "requests/minute",
+      "authority": "provider",
+      "source_id": "ARC-SDK"
+    },
+    {
+      "key": "kf.pull_window_days",
+      "value": 3,
+      "unit": "days",
+      "authority": "provider",
+      "source_id": "KF-SYNC"
+    },
+    {
+      "key": "kf.page_max",
+      "value": 1000,
+      "unit": "records",
+      "authority": "provider",
+      "source_id": "KF-SYNC"
+    },
+    {
+      "key": "kf.reply_window_hours",
+      "value": 48,
+      "unit": "hours",
+      "authority": "provider",
+      "source_id": "KF-SEND"
+    },
+    {
+      "key": "kf.reply_budget",
+      "value": 5,
+      "unit": "messages/opportunity",
+      "authority": "provider",
+      "source_id": "KF-SEND"
+    },
+    {
+      "key": "kf.text_bytes",
+      "value": 2048,
+      "unit": "UTF-8 bytes",
+      "authority": "provider",
+      "source_id": "KF-SEND"
+    },
+    {
+      "key": "kf.event_short_code_seconds",
+      "value": 20,
+      "unit": "seconds",
+      "authority": "provider",
+      "source_id": "KF-EVENT"
+    },
+    {
+      "key": "approval.window_days",
+      "value": 31,
+      "unit": "days",
+      "authority": "provider",
+      "source_id": "AP-LIST"
+    },
+    {
+      "key": "approval.page_max",
+      "value": 100,
+      "unit": "records",
+      "authority": "provider",
+      "source_id": "AP-LIST"
+    },
+    {
+      "key": "approval.list_rate",
+      "value": 600,
+      "unit": "requests/minute",
+      "authority": "provider",
+      "source_id": "AP-LIST"
+    },
+    {
+      "key": "approval.detail_rate",
+      "value": 600,
+      "unit": "requests/minute",
+      "authority": "provider",
+      "source_id": "AP-GET"
+    },
+    {
+      "key": "calendar.attendees",
+      "value": 1000,
+      "unit": "members",
+      "authority": "provider",
+      "source_id": "CAL-SCHEDULE"
+    },
+    {
+      "key": "calendar.schedule_create_daily",
+      "value": 20000,
+      "unit": "schedules/app/day",
+      "authority": "provider",
+      "source_id": "CAL-OV"
+    },
+    {
+      "key": "api.page_max",
+      "value": 100,
+      "unit": "records",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "api.query_timeout_seconds",
+      "value": 15,
+      "unit": "seconds",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "api.request_max_bytes",
+      "value": 262144,
+      "unit": "bytes",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "api.response_max_bytes",
+      "value": 8388608,
+      "unit": "bytes",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "auth.assertion_ttl_seconds",
+      "value": 60,
+      "unit": "seconds",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "auth.clock_skew_seconds",
+      "value": 30,
+      "unit": "seconds",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "events.retention_days",
+      "value": 30,
+      "unit": "days",
+      "authority": "local_design",
+      "source_id": null
+    },
+    {
+      "key": "receipts.retention_days",
+      "value": 90,
+      "unit": "days",
+      "authority": "local_design",
+      "source_id": null
+    }
+  ],
+  "unknowns": [
+    "single_seat_purchase_minimum_and_price",
+    "service_edition_media_entitlements",
+    "kf_account_concurrency_and_stats_windows",
+    "clawbot_account_send_and_media_quotas"
+  ],
+  "state_transitions": {
+    "queued": [
+      "running",
+      "cancelled",
+      "failed"
+    ],
+    "running": [
+      "succeeded",
+      "failed",
+      "unknown"
+    ],
+    "unknown": [
+      "succeeded",
+      "failed"
+    ],
+    "succeeded": [],
+    "failed": [],
+    "cancelled": []
+  }
+}

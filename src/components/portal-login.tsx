@@ -1,0 +1,14 @@
+'use client';
+import {useEffect,useState,type ReactNode} from 'react';
+import {useSearchParams} from 'next/navigation';
+import Link from 'next/link';
+import {loginRoleOrder} from '@/lib/portal-taxonomy';
+import {Panel,Notice,roleNames,type Item} from './ui';
+
+export function LoginPortal({mode,user,session,smsLive,phoneForm,onDemoLogin,onEnterContext}:{mode:string;user:Item|null;session:Item;smsLive:boolean;phoneForm:(role:string)=>ReactNode;onDemoLogin:(id:string)=>Promise<void>;onEnterContext:(role:string,orgId?:string|null)=>Promise<void>}){
+ const query=useSearchParams(),requested=query.get('role');const [role,setRole]=useState<string>(loginRoleOrder.includes(requested as any)?requested!:'client'),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ useEffect(()=>{if(loginRoleOrder.includes(requested as any)){setRole(requested!);setError('')}},[requested]);
+ const personas=(session.personas||[]).filter((persona:Item)=>persona.role===role),contexts=(session.contexts||[]).filter((context:Item)=>context.role===role);
+ async function act(action:()=>Promise<void>){setBusy(true);setError('');try{await action()}catch(reason){setError((reason as Error).message)}finally{setBusy(false)}}
+ return <div className="sf-stack"><h1 className="page-title">登录</h1><p>选择希望进入的空间，同一个账号可使用已获授权的不同身份。</p><div className="sf-actions sf-login-roles" role="group" aria-label="选择登录空间">{loginRoleOrder.map(value=><button className={'btn '+(role===value?'btn-primary':'')} aria-pressed={role===value} disabled={busy} key={value} onClick={()=>{setRole(value);setError('')}}>{roleNames[value]}</button>)}</div><Panel title={roleNames[role]+'入口'}>{mode==='demo'?<><Notice>以下为隔离演练身份。运营审核员仍独立审核，选择入口不会改变其权限。</Notice><div className="sf-stack">{personas.map((persona:Item)=><button className="btn sf-persona" disabled={busy} key={persona.id} onClick={()=>act(()=>onDemoLogin(persona.id))}><span className="sf-persona-main"><strong>{persona.name}</strong><span>{role==='ops'&&/复核|审核/.test(persona.name)?'独立内容审核岗位':roleNames[role]}</span><span>{busy?'正在进入…':'以此演练身份进入'}</span></span></button>)}</div>{!personas.length&&<p>此空间暂无可选演练身份。</p>}</>:user?<><p>已登录：{user.name}</p>{contexts.length?<div className="sf-stack">{contexts.map((context:Item)=><button className="btn btn-primary" disabled={busy} key={context.role+':'+context.org_id} onClick={()=>act(()=>onEnterContext(context.role,context.org_id))}>{busy?'正在进入…':'进入 '+(context.label||roleNames[role])}</button>)}</div>:<Notice tone="warn">当前账户尚未获此空间权限。{role==='supplier'?<Link className="btn" href="/supplier/onboarding">先登记合作资料</Link>:<Link className="btn" href="/help">查看服务与联系说明</Link>}</Notice>}</>:smsLive?<>{phoneForm(role)}<p className="hint">登录核验后按服务器授权进入{roleNames[role]}空间。选择空间不会自动授予权限。</p></>:<Notice tone="warn">手机号验证渠道尚未开放。可查看服务说明；当前不能以未验证的号码创建登录会话。<Link className="btn" href="/help">服务与联系说明</Link></Notice>}{error&&<Notice tone="danger">{error}</Notice>}</Panel></div>;
+}

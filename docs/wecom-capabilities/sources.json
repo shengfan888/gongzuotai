@@ -1,0 +1,156 @@
+{
+  "reviewed_on": "2026-11-28",
+  "sources": [
+    {
+      "id": "CAL-OV",
+      "url": "https://developer.work.weixin.qq.com/document/path/93624",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "CAL-CREATE",
+      "url": "https://developer.work.weixin.qq.com/document/path/93647",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "CAL-SCHEDULE",
+      "url": "https://developer.work.weixin.qq.com/document/path/93648",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "CAL-LIST",
+      "url": "https://developer.work.weixin.qq.com/document/path/97723",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "CAL-GET",
+      "url": "https://developer.work.weixin.qq.com/document/path/97724",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "CAL-UPDATE",
+      "url": "https://developer.work.weixin.qq.com/document/path/97720",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "CAL-CANCEL",
+      "url": "https://developer.work.weixin.qq.com/document/path/97725",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "ARC-SDK",
+      "url": "https://developer.work.weixin.qq.com/document/path/91774",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "ARC-FAQ",
+      "url": "https://developer.work.weixin.qq.com/document/path/91552",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "ARC-MEMBERS",
+      "url": "https://developer.work.weixin.qq.com/document/path/91614",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "ARC-CONSENT",
+      "url": "https://developer.work.weixin.qq.com/document/path/91782",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "KF-OV",
+      "url": "https://developer.work.weixin.qq.com/document/path/94638",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "KF-ACCOUNTS",
+      "url": "https://developer.work.weixin.qq.com/document/path/94661",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "KF-ASSIGN",
+      "url": "https://developer.work.weixin.qq.com/document/path/94669",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "KF-SYNC",
+      "url": "https://developer.work.weixin.qq.com/document/path/94670",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "KF-SEND",
+      "url": "https://developer.work.weixin.qq.com/document/path/94677",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "KF-EVENT",
+      "url": "https://developer.work.weixin.qq.com/document/path/95122",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "AP-TEMPLATE",
+      "url": "https://developer.work.weixin.qq.com/document/path/91982",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "CAL-CHANGED",
+      "url": "https://developer.work.weixin.qq.com/document/path/97731",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "CAL-DELETED",
+      "url": "https://developer.work.weixin.qq.com/document/path/97732",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "CAL-RESPONSE",
+      "url": "https://developer.work.weixin.qq.com/document/path/98111",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "ARC-NOTIFY",
+      "url": "https://developer.work.weixin.qq.com/document/path/95039",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "KF-NOTIFY",
+      "url": "https://developer.work.weixin.qq.com/document/path/97712",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "AP-CALLBACK",
+      "url": "https://developer.work.weixin.qq.com/document/path/91815",
+      "evidence": "official_catalog_only"
+    },
+    {
+      "id": "AP-LIST",
+      "url": "https://developer.work.weixin.qq.com/document/path/91816",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "AP-GET",
+      "url": "https://developer.work.weixin.qq.com/document/path/91983",
+      "evidence": "official_body_cached"
+    },
+    {
+      "id": "WX-PLUGIN",
+      "url": "https://github.com/Tencent/openclaw-weixin",
+      "evidence": "official_repository_reviewed"
+    },
+    {
+      "id": "WX-PROTOCOL",
+      "url": "https://github.com/Tencent/openclaw-weixin/blob/main/docs/protocol_zh_CN.md",
+      "evidence": "official_repository_reviewed"
+    },
+    {
+      "id": "OAS",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "evidence": "standard_checked"
+    },
+    {
+      "id": "JSON-SCHEMA",
+      "url": "https://json-schema.org/draft/2020-12",
+      "evidence": "standard_checked"
+    }
+  ],
+  "caveat": "catalog_only不代表已核对参数；未实施真实业务调用。"
+}

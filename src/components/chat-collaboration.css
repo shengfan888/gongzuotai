@@ -1,0 +1,9 @@
+.sf-chat-page { min-width: 0; }
+.sf-chat-page .sf-chat-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.sf-chat-record { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--surface-2); min-width: 0; }
+.sf-chat-record h3 { font-size: var(--fs-lg); font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.sf-chat-record > .btn { align-self: flex-start; }
+.sf-chat-field { display: contents; }
+.sf-chat-page .sf-detail-list { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
+.sf-chat-page summary { cursor: pointer; min-height: var(--ctl-h-xl); display: flex; align-items: center; text-decoration: underline; }
+.sf-chat-page textarea { width: 100%; }

@@ -1,0 +1,110 @@
+{
+  "review_date": "2026-11-28",
+  "recorded_at_utc": "2026-11-28T16:19:04.735354+00:00",
+  "status": "local_backend_batch_verified",
+  "deployed": false,
+  "live_business_api_calls": 0,
+  "test_runs": {
+    "distinct_tests_passed": 30,
+    "by_file": {
+      "packages/wecom-capabilities/tests/engine.test.ts": 15,
+      "tests/chat-bridge.test.ts": 7,
+      "tests/wecom.test.ts": 8
+    },
+    "sequence": "Initial combined run: 15 core + 6 host + 8 existing = 29 passed. After adding selected-context case and final host correction, targeted host rerun: 7 passed. Not a new combined 30-test run.",
+    "provider_transports": "synthetic",
+    "database": "isolated PGlite executing actual migrations",
+    "http": "actual loopback service"
+  },
+  "builds": {
+    "package_strict_types_and_js": "passed",
+    "workbench_types": "passed",
+    "workbench_production": "passed_in_isolated_copy",
+    "original_workbench_build": "blocked_by_preexisting_Sharp_DLL_EPERM",
+    "compiled_service_startup": "configuration_gate_passed"
+  },
+  "smoke": {
+    "/api/v1/chat-bindings": {
+      "status": 401,
+      "error": "UNAUTHENTICATED"
+    },
+    "/api/internal/chat-bridge": {
+      "status": 503,
+      "error": "SERVICE_NOT_CONFIGURED"
+    },
+    "compiled_service_configuration_gate": "passed",
+    "real_provider_calls": 0
+  },
+  "configuration_examples": {
+    "status": "passed",
+    "connections": 3,
+    "collection_enabled": 0,
+    "commands_enabled": 0,
+    "internal_tools_enabled": 0,
+    "service_keys": 4,
+    "literal_secrets": 0
+  },
+  "build_input_consistency": {
+    "checked_files": 21,
+    "all_equal": true,
+    "files": {
+      "packages/wecom-capabilities/src/engine.ts": true,
+      "packages/wecom-capabilities/src/normalizers.ts": true,
+      "packages/wecom-capabilities/src/poller.ts": true,
+      "packages/wecom-capabilities/src/protocol.ts": true,
+      "packages/wecom-capabilities/src/providers.ts": true,
+      "packages/wecom-capabilities/src/server.ts": true,
+      "packages/wecom-capabilities/src/store.ts": true,
+      "packages/wecom-capabilities/migrations/001_bridge.sql": true,
+      "src/lib/chat-bridge.ts": true,
+      "src/app/api/internal/chat-bridge/route.ts": true,
+      "src/app/api/[...path]/route.ts": true,
+      "migrations/031_chat_bridge.sql": true,
+      "packages/wecom-capabilities/tests/engine.test.ts": true,
+      "tests/chat-bridge.test.ts": true,
+      "tests/wecom.test.ts": true,
+      "packages/wecom-capabilities/package.json": true,
+      "packages/wecom-capabilities/tsconfig.json": true,
+      "package.json": true,
+      "package-lock.json": true,
+      "next.config.ts": true,
+      "tsconfig.json": true
+    }
+  },
+  "text_checks": {
+    "utf8_and_conflict_markers": "passed",
+    "entrypoint_local_links": 4
+  },
+  "source_sha256": {
+    "packages/wecom-capabilities/src/engine.ts": "9ba8f75da70c43fb09376bb46e1b6017cb6dd56a505f8ba45051d546ac5f26c0",
+    "packages/wecom-capabilities/src/normalizers.ts": "e04b9ad84be193fff2607b0b54153899310e8e152056655ead2e0b94ec744fbc",
+    "packages/wecom-capabilities/src/poller.ts": "01dc1487a122d68258eb223970447b2eb932050241f2f79b34f6fc06bb89b539",
+    "packages/wecom-capabilities/src/protocol.ts": "f48efcf25c207e5ba91dddeb88ea45b1a4af3cff74ba80b501d523892ac95fb3",
+    "packages/wecom-capabilities/src/providers.ts": "67fce39b4f2c229aa34d49ab803b3519b632724d1616c1edd6e8f122345865de",
+    "packages/wecom-capabilities/src/server.ts": "c2506a3218694b831caf97488aefdb379464ac882146586dbb58b301a387cf02",
+    "packages/wecom-capabilities/src/store.ts": "2adbafd9b6f78fe30b88bd2c9b47d4ad9f8924143997528d5339fa36d9c52f14",
+    "packages/wecom-capabilities/migrations/001_bridge.sql": "071288d0647a37aacb3badf4a867c2e4c11ec0c4ae3619025a7c78e24ff00886",
+    "src/lib/chat-bridge.ts": "3acb1017957b392b498c413ce6738cc10de5cd264c1b45c690ed0c9a2d4b18db",
+    "src/app/api/internal/chat-bridge/route.ts": "5f4af61edb28aa3af679bb34a544990deebfa18e7a8401f9a10446527ea07eca",
+    "src/app/api/[...path]/route.ts": "87863287a373fb363e577f281883095982448be742f3042229efc0e9a0d731bd",
+    "migrations/031_chat_bridge.sql": "4b36641996ebf206b56f73a45301fad2c7277a57b9c4e322ed39879202991502",
+    "packages/wecom-capabilities/tests/engine.test.ts": "6e14430c944636a0d6122aa93bf1e903229f46afb83faafdf62ba51111ca441b",
+    "tests/chat-bridge.test.ts": "def7a471bc8e8189ef1551a42ec9ee4fb828d14f08199f6cfdf6da27f093e786",
+    "tests/wecom.test.ts": "ce7520a68c35ad139229a79efb9c4daef6b3356f6eec7ebbac952636975a12d2",
+    "packages/wecom-capabilities/package.json": "ac54d50201031550349bf41a325a909311e877caf0665df5de2aa2522cc7b327",
+    "packages/wecom-capabilities/tsconfig.json": "04558157f7980c3bd4f2b2b50995c050c2eb60a8b9f21ff5ab0a942b3dc4714a",
+    "package.json": "f7d533603da965084f4e835c71b263367328a820596af493c3c87d8db4e4e370",
+    "package-lock.json": "6d2247d36340d5f3efad92eee44a761adbb2722fc3bd7854e8627e566782da1e",
+    "next.config.ts": "542c355ca86bb433a977c681f40515626642e91453681e44332e6d73ac7728a7",
+    "tsconfig.json": "1f1f2301e6ae20d34ea7918956ee0b9360aa6a134a5c06750261222d141af793"
+  },
+  "not_verified": [
+    "real archive RSA SDK and media pipeline",
+    "live customer-service contract and delivery",
+    "official ClawBot login and live protocol",
+    "installed model runtime",
+    "binding and operations UI",
+    "production deployment, retention deletion, key rotation and operational recovery"
+  ],
+  "full_design_contract_report": "validation-results.json"
+}

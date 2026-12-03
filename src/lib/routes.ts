@@ -1,0 +1,23 @@
+import {randomUUID} from 'node:crypto';
+import {z} from 'zod';
+import {Actor,Sql,DomainError,expectedRevision,invariant} from './contracts';
+import {canReadProjectDetails,projectAccess} from './access';
+import {appMode} from './config';
+const coordinate=z.tuple([z.number().min(-180).max(180),z.number().min(-85).max(85)]);
+export function routeProvider(){const raw=process.env.OSRM_URL;if(!raw)return null;try{const url=new URL(raw);if(url.username||url.password||url.search||url.hash)return null;if(url.protocol!=='https:'&&!(appMode()==='demo'&&url.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(url.hostname)))return null;return url.toString().replace(/\/$/,'')}catch{return null}}
+async function visiblePlan(db:Sql,actor:Actor,id:string){const p=(await db.query('SELECT * FROM plan_revisions WHERE id=$1',[id])).rows[0];invariant(p,'方案不存在。','NOT_FOUND',404);const project=await projectAccess(db,actor,p.project_id);invariant(canReadProjectDetails(actor,project),'当前身份不能读取完整方案路线。','FORBIDDEN',403);return p}
+export async function readRouteChecks(db:Sql,actor:Actor,planId:string){z.string().uuid().parse(planId);const plan=await visiblePlan(db,actor,planId);return {configured:!!routeProvider(),plan_revision:plan.revision,checks:(await db.query('SELECT id,plan_revision,waypoints,result,created_at FROM route_checks WHERE plan_id=$1 ORDER BY created_at DESC LIMIT 1',[planId])).rows}}
+export async function checkRoute(db:Sql,actor:Actor,input:unknown){
+ const p=z.object({plan_id:z.string().uuid(),expected_revision:z.number().int().positive(),consent_transmit:z.literal(true),waypoints:z.array(z.object({item_id:z.string().min(1).max(80),location:coordinate}).strict()).min(2).max(25)}).strict().parse(input);
+ const plan=await visiblePlan(db,actor,p.plan_id);expectedRevision(plan.revision,p.expected_revision);invariant(new Set(p.waypoints.map(w=>w.item_id)).size===p.waypoints.length&&p.waypoints.every(w=>plan.items.some((i:any)=>i.id===w.item_id)),'路线地点必须逐一对应当前已保存的安排。');
+ const ids=p.waypoints.map(w=>w.item_id),items=p.waypoints.map(w=>plan.items.find((i:any)=>i.id===w.item_id));invariant(new Set(items.map((i:any)=>i.day)).size===1,'请按同一天的安排查询路线。');
+ const source=routeProvider();invariant(source,'道路路线服务未配置，请继续核实交通安排。','MAP_UNAVAILABLE',503);
+ invariant(!(await db.query("SELECT 1 FROM route_checks WHERE requested_by=$1 AND created_at>now()-interval '2 seconds'",[actor.id])).rows.length,'请稍后再查询路线。','RATE_LIMIT',429);
+ const url=source+'/route/v1/driving/'+p.waypoints.map(w=>w.location.join(',')).join(';')+'?steps=false&geometries=geojson&overview=simplified&generate_hints=false';
+ let body:any;try{const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000)});const reader=response.body?.getReader(),chunks:Uint8Array[]=[];let size=0;if(reader)while(true){const c=await reader.read();if(c.done)break;size+=c.value.length;if(size>1048576){await reader.cancel();throw new Error('limit')}chunks.push(c.value)}body=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(body?.code==='NoRoute'||body?.code==='NoSegment')throw new DomainError(422,'NO_ROUTE','这些地点之间没有可用道路路线，请核对坐标或人工确认。');if(!response.ok)throw new Error('provider status')}catch(e){if(e instanceof DomainError)throw e;throw new DomainError(503,'MAP_UNAVAILABLE','路线查询暂未完成，请稍后重试；原方案未改变。')}
+ const schema=z.object({code:z.literal('Ok'),data_version:z.string().max(100).optional(),routes:z.array(z.object({distance:z.number().nonnegative().max(100000000),duration:z.number().nonnegative().max(100000000),geometry:z.object({type:z.literal('LineString'),coordinates:z.array(coordinate).min(2).max(20000)}),legs:z.array(z.object({distance:z.number().nonnegative(),duration:z.number().nonnegative()})).max(24)})).min(1).max(5)});
+ const parsed=schema.safeParse(body);invariant(parsed.success,'路线服务返回了无法核对的数据，请人工确认。','MAP_INVALID_RESPONSE',502);const route=parsed.data.routes[0];invariant(route.legs.length===p.waypoints.length-1,'路线分段数量与地点不一致。','MAP_INVALID_RESPONSE',502);
+ expectedRevision((await visiblePlan(db,actor,p.plan_id)).revision,p.expected_revision);
+ const result={provider:'OSRM',distance_m:route.distance,duration_seconds:route.duration,geometry:route.geometry,legs:route.legs.map((leg,i)=>({...leg,from_item_id:ids[i],to_item_id:ids[i+1]})),data_version:parsed.data.data_version??null,includes_live_traffic:false};
+ const row=(await db.query('INSERT INTO route_checks(id,project_id,plan_id,plan_revision,requested_by,waypoints,result) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id,plan_revision,waypoints,result,created_at',[randomUUID(),plan.project_id,plan.id,plan.revision,actor.id,JSON.stringify(p.waypoints),JSON.stringify(result)])).rows[0];return row;
+}

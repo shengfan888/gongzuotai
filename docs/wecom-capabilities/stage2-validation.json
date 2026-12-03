@@ -1,0 +1,243 @@
+{
+  "version": "0.3.0",
+  "reviewed_on": "2026-11-28",
+  "status": "local_implementation_and_integration_passed",
+  "live_business_api_calls": 0,
+  "deployed": false,
+  "production_database_modified": false,
+  "real_messages_sent": 0,
+  "backend": {
+    "unique_cases": 41,
+    "passed": 41,
+    "failed": 0,
+    "breakdown": {
+      "engine": 15,
+      "agent_login_protocol": 8,
+      "workbench_bridge": 7,
+      "state_sync": 3,
+      "legacy_wecom": 8
+    },
+    "after_calendar_field_fix": {
+      "retested": 3,
+      "passed": 3
+    },
+    "log": ".data/chat-stage2-2026-11-28/backend-final.log",
+    "calendar_fix_log": ".data/chat-stage2-2026-11-28/calendar-fix.log"
+  },
+  "build": {
+    "package_compile": "passed",
+    "workbench_types": "passed",
+    "next_production": "passed",
+    "isolated_path": ".data/chat-stage2-2026-11-28/build",
+    "log": ".data/chat-stage2-2026-11-28/build-final.log",
+    "source_files_verified": 229,
+    "source_copy_matches": true
+  },
+  "documentation": {
+    "fixtures": 149,
+    "positive": 79,
+    "negative": 70,
+    "target_operations": 24,
+    "report": "validation-results.json",
+    "target_spec_is_not_implemented_route_inventory": true
+  },
+  "integration": {
+    "database": "isolated PGlite SQL",
+    "frontend": "actual Next standalone",
+    "agent": "actual compiled standalone process",
+    "bridge": "actual signed HTTP service",
+    "model": "local synthetic HTTP model",
+    "wechat_and_wecom": "synthetic transport responses only",
+    "fixtures_stopped": true
+  },
+  "browser": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "checks": [
+      {
+        "name": "browser_task_result",
+        "result": {
+          "tasks_before_confirmation": 0,
+          "confirmation_disabled_before_review": true,
+          "tasks": [
+            {
+              "title": "核对接送名单（合成待办）",
+              "status": "open",
+              "id": "1cfaa3b6-8632-41c6-b6b4-45bafe80b2df"
+            }
+          ]
+        }
+      },
+      {
+        "name": "browser_bind_result",
+        "result": {
+          "confirmation_disabled_before_review": true,
+          "bindings": [
+            {
+              "connection_id": "claw_fixture",
+              "peer_id": "fixture-peer",
+              "bound": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "browser_mobile_calendar",
+        "result": {
+          "mobileNavigation": true,
+          "calendar": "日程 · 协调会议（合成状态）\n\n企微状态（合成渠道） · calendar-fixture-1\n\n企微源状态：已读取日程（上游未返回整体状态）\n\n日程时间：2026/11/28 13:09:35 — 2026/11/28 14:09:35\n\n最近成功读取：2026/11/28 12:09:35；最近尝试：2026/11/28 12:09:35\n\n同步：已同步，等待下次回读 · 间隔 60 秒\n\n立即同步\n暂停同步",
+          "dimensions": {
+            "width": 390,
+            "body": 390,
+            "page": 351,
+            "client": 351
+          }
+        }
+      },
+      {
+        "name": "browser_sync_result",
+        "result": {
+          "pause_blocks_manual_sync": true,
+          "approval": "审批 · approval-fixture-1\n\n企微状态（合成渠道） · approval-fixture-1\n\n企微源状态：已通过\n\n最近成功读取：2026/11/28 12:10:41；最近尝试：2026/11/28 12:10:41\n\n同步：已同步，等待下次回读 · 间隔 60 秒\n\n立即同步\n暂停同步"
+        }
+      },
+      {
+        "name": "browser_cancel_missing",
+        "result": {
+          "cancelled": true,
+          "missing_source": "日程 · not-visible\n\n企微状态（合成渠道） · not-visible\n\n企微源状态：尚未读取\n\n最近成功读取：尚无记录；最近尝试：2026/11/28 12:13:14\n\n同步：读取失败，等待重试 · 间隔 60 秒\n\nSCHEDULE_NOT_VISIBLE。上次状态保留；请检查来源权限和应用配置。记录查询不到不等于日程已取消或审批已删除。\n立即同步\n暂停同步",
+          "metrics": {
+            "width": 390,
+            "scroll": 390
+          }
+        }
+      },
+      {
+        "name": "browser_role_result",
+        "result": {
+          "operations": 0,
+          "kinds": [
+            "calendar",
+            "calendar"
+          ],
+          "anonymous": 401,
+          "management_form_hidden": true
+        }
+      },
+      {
+        "name": "stage2-ui-fix-binding",
+        "result": {
+          "validExpiry": true,
+          "feedbackInsideBinding": true,
+          "options": [
+            "请选择状态来源",
+            "企微状态（合成渠道）"
+          ],
+          "confirmUnavailable": true,
+          "overflow": {
+            "viewport": 1440,
+            "body": 1440
+          }
+        }
+      },
+      {
+        "name": "stage2-ui-fix-state",
+        "result": {
+          "errorInSamePanel": true,
+          "retainedInput": "calendar-final-check",
+          "synced": true,
+          "overflow": {
+            "viewport": 390,
+            "body": 390
+          }
+        }
+      },
+      {
+        "name": "stage2-ui-calendar-status",
+        "result": {
+          "states": [
+            {
+              "id": "cancelled-calendar",
+              "status": "1",
+              "responses": {
+                "0": 1,
+                "2": 1
+              }
+            },
+            {
+              "id": "normal-calendar",
+              "status": "0",
+              "responses": {
+                "0": 1,
+                "2": 1
+              }
+            }
+          ],
+          "normal": 1,
+          "cancelled": 1,
+          "overflow": {
+            "viewport": 390,
+            "body": 390
+          }
+        }
+      }
+    ],
+    "device_testing": "viewport only; no physical phone or WeChat WebView",
+    "screenshots": [
+      ".data/chat-stage2-2026-11-28/chat-stage2-desktop-operation.png",
+      ".data/chat-stage2-2026-11-28/chat-stage2-desktop-final.png",
+      ".data/chat-stage2-2026-11-28/chat-stage2-mobile-final.png",
+      ".data/chat-stage2-2026-11-28/chat-stage2-calendar-status-final.png"
+    ]
+  },
+  "not_verified": [
+    "live ClawBot QR/PIN and account protocol",
+    "live WeCom application permissions and credentials",
+    "real model vendor",
+    "real customer-service delivery",
+    "target PostgreSQL and deployment",
+    "retention, deletion, key rotation, global rate budget and backups",
+    "archive filing and SDK/decryption/consent bridge"
+  ],
+  "implementation_sha256": {
+    "migrations/032_chat_sync.sql": "5b170210d13f59d215de2156e83231a731c1143b6b060394857dcf06a15f215f",
+    "packages/wecom-capabilities/connections.example.json": "8291ddb16871f7c62e63ed217ec0d98ea4673478b05f48962075e8e9c5b89fff",
+    "packages/wecom-capabilities/keys.example.json": "b30037f68c855a3030485101a8938c68dcbd0d18a983a59ebeaa35436b5e71f4",
+    "packages/wecom-capabilities/migrations/001_bridge.sql": "071288d0647a37aacb3badf4a867c2e4c11ec0c4ae3619025a7c78e24ff00886",
+    "packages/wecom-capabilities/migrations/002_agent.sql": "b767f338d3f7a20db9d28ed0c173c77479391b55271097985a0b94af50f3615f",
+    "packages/wecom-capabilities/package-lock.json": "cc754014a4d68ada259a84491c2a9d329b30a58a2a0db7c71763cffe5a638cff",
+    "packages/wecom-capabilities/package.json": "2920138eb5774dfcda52fcc8ae6ba2a02be6d0367970709d36215172ed33ea8f",
+    "packages/wecom-capabilities/src/agent-jobs.ts": "4d822e42d3ab4be715998fe5208d34f89374a2cee0a12e6fcd89e2676b32ff81",
+    "packages/wecom-capabilities/src/agent.ts": "e739f4d38628024ddf31c6a935bdfcfa6ca3c3470a69f2ee7e3d060c8bd33d09",
+    "packages/wecom-capabilities/src/claw-login.ts": "94d3a835b34576d9c341e9290352709541e5973f3f3917642873204e397e8668",
+    "packages/wecom-capabilities/src/claw-session.ts": "48076f283544a4e68fa05e5d4f109c96468827edb429c88849a35171549ea97c",
+    "packages/wecom-capabilities/src/engine.ts": "e61e5d423e58fed7a5fddee85f2e3351afd3248b687080326aa797fbcf265d9e",
+    "packages/wecom-capabilities/src/normalizers.ts": "3e79d1190a971a97851ca79dfb0a2fab4a82f58162dcb74d961af64337d3fcf8",
+    "packages/wecom-capabilities/src/poller.ts": "01dc1487a122d68258eb223970447b2eb932050241f2f79b34f6fc06bb89b539",
+    "packages/wecom-capabilities/src/protocol.ts": "bf8165622f951a61e4b73d821fa3f30ff3e2b2568a70d21e5943ff8afb71189c",
+    "packages/wecom-capabilities/src/providers.ts": "77e93e3b46853243893bfa0619e6caa274c63f7ecdbf523bd492a5bee7cc509e",
+    "packages/wecom-capabilities/src/qrcode-terminal.d.ts": "8516e3ee7ae8a347950ce0bf0fe3da83c521b0cdb4eaa5aa167de0a3895109c7",
+    "packages/wecom-capabilities/src/server.ts": "1161a6ccef15e135fab648d86529be84ddc61752fa9f3f8e42c76872a4df3f9d",
+    "packages/wecom-capabilities/src/state-sync.ts": "e8144af95c8e7df14f23e0da2b9dbfeca4cee871c5738747add8bba5303df5e5",
+    "packages/wecom-capabilities/src/store.ts": "ec8667702cb4e5e862eba5bab7cec801cf6ec571384f2a7aee55b05cad7c0ab7",
+    "packages/wecom-capabilities/tests/agent.test.ts": "f337e064d0070212a241e0412b480dce76743979ea6bfbf9ff46b826bdf74d27",
+    "packages/wecom-capabilities/tests/engine.test.ts": "5d33b8b1cd9f921523688ac1256a1ba94f2d5cdd38089c1ece3868de959804bb",
+    "packages/wecom-capabilities/tsconfig.json": "04558157f7980c3bd4f2b2b50995c050c2eb60a8b9f21ff5ab0a942b3dc4714a",
+    "scripts/chat-preview-fixture.ts": "8ee1bd08bbc806c690c01e496ce0974adbb88a210c069b5f8d35e5a40ffcda32",
+    "src/app/api/[...path]/route.ts": "a3abd5c05387fa628d720d4b4e26fb79d739b0537ff31958c13c1320228c44e0",
+    "src/components/application.tsx": "4db0b1fb20594bd62090c5a83f2e098d995d0fc86ea6f92cd7a7c03d17960bbe",
+    "src/components/chat-collaboration.css": "17b15ad2eaa997a3f4d29df0cc203b4043d6a83e5f38cb1440be0d9dd7d7f8c1",
+    "src/components/chat-collaboration.tsx": "da18c66a150a2dd4b3612b95ad50b8ae20f8d878ec1fac365e83234251d4df79",
+    "src/components/workspace.tsx": "0f07eae61b8f9e86a4c91cdf0a8a39f4fcba6e0709f011ebd1adc30dc78d9f33",
+    "src/lib/chat-bridge.ts": "c3c170d0539aeda9dd3104ac209bb61bc131ae9270e5c2d213b0da87903a8b87",
+    "src/lib/chat-sync.ts": "2cf0ba3e7429d4f7d5d229bcdf8569a1e7dc22f5cb0a6adb2a3587c1d2598027",
+    "src/lib/wecom/service.ts": "1c8bef8ab894630bf6272625252a57aad46bdb6e6361e6b381a795b462e14c6a",
+    "tests/chat-sync.test.ts": "a48ab1d17f46c18a8692120b9f46b9436361d517e32d6d993d0ec3ae2de1fddf"
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {"id":"archive_demo","tenant_id":"shengfan","channel":"wecom.archive","account_id":"REPLACE_SEAT_USERID","corp_id":"REPLACE_CORPID","collection_enabled":false,"commands_enabled":false,"employee_ids":[],"allowed_groups":[]},
+  {"id":"kf_demo","tenant_id":"shengfan","channel":"wecom.kf","account_id":"REPLACE_OPEN_KFID","corp_id":"REPLACE_CORPID","collection_enabled":false,"commands_enabled":false,"internal_tools_enabled":false},
+  {"id":"claw_demo","display_name":"本人微信 Agent","tenant_id":"shengfan","channel":"weixin.clawbot","account_id":"REPLACE_BOT_ACCOUNT","state_connection_id":"state_demo","collection_enabled":false,"commands_enabled":false},
+  {"id":"state_demo","display_name":"企微状态同步","tenant_id":"shengfan","channel":"wecom.state","account_id":"REPLACE_STATE_APP_ID","corp_id":"REPLACE_CORPID","state_sync_enabled":false,"collection_enabled":false,"commands_enabled":false}
+]
